@@ -35,9 +35,9 @@ test("times, dates and money read naturally in both languages", () => {
   assert.equal(en.time("12:00"), "12:00 pm");
   assert.equal(bn.time("16:30"), "বিকাল ৪:৩০");
   assert.equal(bn.time("10:00"), "সকাল ১০:০০");
-  assert.equal(en.money(12000), "৳12,000");
+  assert.equal(en.money(12000), "Tk 12,000");
   assert.equal(bn.money(12000), "১২,০০০ টাকা");
-  assert.equal(en.money(500, 1500), "৳500 – ৳1,500");
+  assert.equal(en.money(500, 1500), "Tk 500 – 1,500");
   assert.equal(bn.money(500, 1500), "৫০০ – ১,৫০০ টাকা");
   assert.match(en.date("2026-12-28"), /Mon.*28 Dec/);
   assert.match(bn.date("2026-12-28", "long"), /সোমবার.*২৮.*ডিসেম্বর/);

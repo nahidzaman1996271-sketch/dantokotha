@@ -1,0 +1,33 @@
+/* Fits the runtime's chat to the page. Adapted from the agentify-website skill's assistant.css (Apache-2.0). */
+#agent-app {
+  --ns-font: inherit; --ns-bg: var(--paper); --ns-fg: var(--ink); --ns-primary: var(--green); --ns-accent: var(--green);
+  --ns-border: var(--rule); --ns-panelbg: var(--paper); --ns-msgbg: var(--shade); --ns-muted: var(--second);
+}
+#assistant-status { margin: 12px 0; font-weight: 600; }
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 16px; margin-top: 12px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 32rem; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app button { margin: 0; min-height: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app input, #agent-app select { min-height: 0; }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: .8125rem; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* While a question waits, nothing has been sent, so hide the runtime's "Contacting" line. */
+#agent-app .ns-msgs:has(.consent-actions) > .ns-turn-status { display: none; }
+/* The runtime's badge, icons and labels bring five more colours. Keep them in ink. */
+#agent-app .ns-header { border-bottom: 1px solid var(--ink); }
+#agent-app .ns-llmbadge { background: none; border: 0; padding: 0; color: var(--ink); font-weight: 400; }
+#agent-app .ns-llmbadge.mock, #agent-app .ns-llmbadge.error { font-weight: 600; }
+#agent-app .ns-agents h3, #agent-app .ns-dev h3 { text-transform: none; letter-spacing: 0; font-size: .875rem; color: var(--ink); }
+#agent-app .ns-aicon { display: none; }
+#agent-app .ns-anode { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 8px 0; }
+#agent-app :is(.ns-chat, .ns-agents, .ns-dev, .ns-settings, .ns-msg) { border-radius: 4px; }
+#agent-app .ns-node.origin { background: none; border-color: var(--ink); }
+@media (max-width: 48rem) { .assistant-panels { grid-template-columns: minmax(0, 1fr); } }

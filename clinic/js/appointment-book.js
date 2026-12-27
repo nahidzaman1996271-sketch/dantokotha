@@ -87,8 +87,8 @@ export class AppointmentBook {
     return { ok: true, slots: slots.slice(0, limit) };
   }
 
-  /** The whole check for a booking. It changes nothing. */
-  checkBooking({ treatmentId, doctorId, date, time, name, phone } = {}) {
+  /** Check that a time is free for a treatment. It changes nothing. */
+  checkSlot({ treatmentId, doctorId, date, time } = {}) {
     const treatment = this.treatment(treatmentId);
     if (!treatment) return refuse("treatment", "treatmentId");
     const doctor = this.doctor(doctorId);
@@ -97,6 +97,13 @@ export class AppointmentBook {
     const { first, last } = this.bookingWindow();
     if (date < first || date > last) return refuse("dateRange", "date");
     if (!this.freeTimes(doctorId, date).includes(time)) return refuse("slotTaken", "time");
+    return { ok: true, fee: doctor.fee };
+  }
+
+  /** The whole check for a booking. It changes nothing. */
+  checkBooking({ treatmentId, doctorId, date, time, name, phone } = {}) {
+    const slot = this.checkSlot({ treatmentId, doctorId, date, time });
+    if (!slot.ok) return slot;
     const patient = cleanName(name);
     if (!patient) return refuse("name", "name");
     const mobile = cleanPhone(phone);
@@ -104,7 +111,7 @@ export class AppointmentBook {
     if (this.all().some((b) => b.status === "booked" && b.phone === mobile && b.date === date && b.time === time)) {
       return refuse("sameTime", "time");
     }
-    return { ok: true, booking: { treatmentId, doctorId, date, time, name: patient, phone: mobile, fee: doctor.fee } };
+    return { ok: true, booking: { treatmentId, doctorId, date, time, name: patient, phone: mobile, fee: slot.fee } };
   }
 
   book(request) {

@@ -7,15 +7,19 @@
   <meta name="description" content="Demo dental clinic in Dhaka. Tell us what is wrong and see the earliest free appointment, in Bangla or English.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="consent-pack/consent-pack.css">
+  <link rel="stylesheet" href="assistant.css">
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">Skip to the appointments</a>
-  <p class="demo-note" data-t="demoNote">Demo clinic. The doctors, prices and bookings are made up, and bookings stay in this browser.</p>
+  <p class="demo-note" data-t="demoNote">Demo clinic. The doctors, prices and bookings are made up, and bookings are saved only in this browser.</p>
 
   <header class="top">
-    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="34" height="34"><span data-t="brand">Dantokotha Dental</span></a>
+    <a class="brand" href="#main"><span data-t="brand">Dantokotha Dental</span></a>
     <nav aria-label="Main">
+      <a href="#assistant" data-t="navAsk">Ask the front desk</a>
       <a href="#treatments" data-t="navTreatments">Treatments</a>
       <a href="#doctors" data-t="navDoctors">Doctors</a>
       <a href="#manage" data-t="navManage">My appointment</a>
@@ -25,9 +29,9 @@
 
   <main id="main">
     <section class="finder" aria-labelledby="finder-title">
+      <h1 id="finder-title" data-t="heroTitle">What's wrong with your tooth?</h1>
       <div class="ask">
-        <h1 id="finder-title" data-t="heroTitle">What's wrong with your tooth?</h1>
-        <p data-t="heroText">Pick the closest answer. We'll show the earliest dentist who can help.</p>
+        <p data-t="heroText">Pick the closest answer to see who can help soonest.</p>
         <div id="concerns" class="concerns" role="group" aria-labelledby="finder-title"></div>
       </div>
       <div class="results">
@@ -60,6 +64,25 @@
       <div id="booked" class="booked" hidden>
         <h2 id="booked-title" tabindex="-1" data-t="bookedTitle">Your appointment is booked</h2>
         <p data-t="bookedText">Keep this code. You need it with your mobile number to see or cancel the appointment.</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="intro">
+        <h2 id="assistant-heading" data-t="askTitle">Ask the front desk</h2>
+        <div>
+          <p class="quiet" data-t="askText">Write in Bangla or English. The assistant can find a time, book it, cancel it, explain a treatment or ask the Dhaka clinic directory about another clinic. You approve every booking, every cancellation and every message to another site.</p>
+          <p class="quiet" data-t="askPrivacy">Your messages go to the AI provider you choose in the settings. To keep your name and number out of the chat, ask it to put a time on this page and fill in the form yourself.</p>
+        </div>
+      </div>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load, and the rest of the page still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
       </div>
     </section>
 

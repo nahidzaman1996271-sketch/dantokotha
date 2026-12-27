@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhaka Dental Directory</title>
+  <meta name="description" content="Demo list of dental clinics in Dhaka by area, day, treatment and step-free access.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="consent-pack/consent-pack.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header>
+    <p class="name">Dhaka Dental Directory</p>
+    <p>Demo list. All the clinics are made up.</p>
+  </header>
+  <main>
+    <h1>Find a dentist by area, day and treatment</h1>
+    <form id="filters">
+      <label>Area <select name="area"><option value="">All of Dhaka</option></select></label>
+      <label>Treatment <select name="service"><option value="">Any</option></select></label>
+      <label>Open on <select name="open_on"><option value="">Any day</option></select></label>
+      <label class="check"><input type="checkbox" name="step_free"> Step-free entrance</label>
+      <button type="reset">Clear</button>
+    </form>
+    <p id="count" role="status"></p>
+    <ul id="clinics"></ul>
+    <section id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the directory</h2>
+      <p>Write in Bangla or English. The assistant searches this list, and can ask Dantokotha Dental for its free times after you approve the message.</p>
+      <p>Your messages go to the AI provider you choose in the settings.</p>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load, and the list still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>A made-up directory, built for the Open Agentic Web Challenge.</p></footer>
+</body>
+</html>

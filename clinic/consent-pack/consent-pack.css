@@ -1,0 +1,17 @@
+/* Uses the runtime's --ns-* colours, so it matches the chat it sits in. */
+#agent-app .consent-card { max-width: 100%; width: 34rem; background: var(--ns-bg); border: 1px solid var(--ns-fg); padding: 16px; }
+.consent-card p { margin: 0 0 4px; }
+#agent-app .consent-title { font-weight: 600; font-size: 1rem; }
+/* The script focuses the title so it is read out. Nobody can press it. unslop-anything-ignore focus-removed */
+#agent-app .consent-title:focus { outline: none; }
+.consent-card .consent-quiet { color: var(--ns-muted); font-size: .875rem; overflow-wrap: anywhere; }
+.consent-card blockquote { margin: 12px 0; padding: 12px; background: var(--ns-msgbg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.consent-actions button { text-align: left; }
+.consent-actions .consent-decline, .consent-actions .consent-always { background: transparent; color: inherit; border-color: currentColor; font-weight: 400; }
+.consent-card .consent-done { margin-top: 12px; font-weight: 600; }
+.consent-dialog { width: min(32rem, 100% - 32px); max-height: 90vh; overflow: auto; border: 1px solid; border-radius: 6px; padding: 24px; color: inherit; background: #fff; }
+.consent-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.consent-dialog dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 20px; margin: 16px 0; }
+.consent-dialog dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.consent-dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8125rem; }

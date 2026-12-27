@@ -1,0 +1,18 @@
+{
+  "protocol": "dantokotha-link/v1",
+  "exports": [
+    {
+      "network": "dantokotha_front_desk",
+      "front_man": "dantokotha_reception",
+      "aliases": [
+        "dantokotha_front_desk",
+        "dantokotha_reception"
+      ],
+      "url": "dantokotha_front_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

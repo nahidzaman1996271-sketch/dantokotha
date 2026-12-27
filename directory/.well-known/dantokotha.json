@@ -1,0 +1,18 @@
+{
+  "protocol": "dantokotha-link/v1",
+  "exports": [
+    {
+      "network": "dhaka_dental_directory",
+      "front_man": "directory_guide",
+      "aliases": [
+        "dhaka_dental_directory",
+        "directory_guide"
+      ],
+      "url": "dhaka_dental_directory"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

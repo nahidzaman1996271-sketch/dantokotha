@@ -1,0 +1,49 @@
+# Conformance
+
+Checked on 28 December 2026 with the official checker, `conformance/check_site.mjs`, at agentic-web
+commit `a5efcf5`, in Chrome 159. Both sites were served locally.
+
+| Site | Result |
+| --- | --- |
+| Clinic | **PASS** |
+| Directory | **PASS** |
+
+Three things these runs did not show:
+
+- **No real model was used.** The checker needs a provider key for that step, and none was set.
+- **The checker saw no booking question.** It called the booking action with made-up values, and the
+  clinic refused them before asking. The browser run below covers this.
+- **The sites were local.** Run it again on the public addresses.
+
+## Run it again
+
+From the agentic-web repository, with both sites running:
+
+```shell
+git pull
+node conformance/check_site.mjs http://127.0.0.1:8080/ --local-site
+node conformance/check_site.mjs http://localhost:8081/ --local-site
+```
+
+## The spec's interoperability list (§6)
+
+| Item | Status | How it was checked |
+| --- | --- | --- |
+| 1. Two-agent network over HTTPS | Partly | Three agents published. HTTPS waits for hosting. |
+| 2. Runs in a browser | Yes | Official checker |
+| 3. Internal agent and a grounded action | Yes | `tests/agents.test.mjs`, and a browser run |
+| 4. Approved call to a second origin | Yes | Browser run: a permission card, then an answer from the directory's own search |
+| 5. Second site never gets the key | Yes, for the calls checked | Checker item P6: the key went only to the model provider |
+| 6. Private context stays private | Yes | No agent shares any (checker item N11) |
+| 7. Bad networks, cycles and limits are stopped | Not tested here | Left to the unchanged reference runtime |
+
+## Browser run
+
+A scripted stand-in replaced the AI provider, and everything else was real:
+
+- The permission card appeared in Bangla with the whole message. Nothing from the directory was loaded
+  before the visitor pressed send.
+- After that, the directory's agent used its own search and got the two Mirpur clinics open on Friday.
+- Declining the booking dialog saved nothing. The agent got the status `cancelled`.
+- Confirming saved one booking. The agent got the code, but not the patient's name or number.
+- At 375 pixels wide, nothing overflowed. There were no console errors.

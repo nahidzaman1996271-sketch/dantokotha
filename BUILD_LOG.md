@@ -1,3 +1,9 @@
 # Build log
 
-- **2026-12-28, M1:** New project started during the challenge. Clinic site with slot search, booking, look-up and cancelling in English and Bangla; spec notes; booking and wording tests. Code, tests and docs written by Claude Code; plan and direction by Nahid. `tools/serve_site.mjs` and `LICENSE` copied from the agentic-web repo.
+- **2026-12-28, M1:** New project started during the challenge. Clinic site with slot search, booking, look-up and cancelling in English and Bangla; spec notes; booking and wording tests. Code, tests and docs written by Claude Code; plan and direction by Nahid. `serve_site.mjs` (now in `vendor/agentify/`) and `LICENSE` copied from the agentic-web repo.
+- **2026-12-28, redesign:** Nahid asked for a plainer look with far fewer colours. The page is now black ink on white with one green, following the unslop guide. Its companion detector reports nothing that needs fixing.
+- **2026-12-28, M2 and M3:** Three clinic agents, eight page actions and a confirmation dialog for booking and cancelling.
+- **2026-12-28, M4:** Second site, the Dhaka clinic directory, with its own agent. The two sites can call each other after the visitor agrees.
+- **2026-12-28, M5:** Consent pack in Bangla and English, used by both sites.
+- **2026-12-28, M6:** 49 tests pass. The official checker passes both sites locally. No real AI model has been used yet. Details in `docs/CONFORMANCE.md`.
+- **2026-12-28, M7:** README, demo script, Devpost draft and submission checklist. Code, tests and docs for M2 to M7 written by Claude Code.

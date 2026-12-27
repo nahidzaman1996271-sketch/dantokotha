@@ -1,12 +1,10 @@
-# Dantokotha Agentic Front Desk
+# Dantokotha: a clinic front desk that asks in Bangla
 
-A dental clinic front desk for the open agentic web, in Bangla and English.
+A dental clinic website whose agents run in the visitor's browser and speak Bangla and English.
+It links to a second site, a Dhaka clinic directory, and asks before it sends that site anything.
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
 
-**Status:** milestone 1 of 7. The clinic site works on its own. The agents come next.
-
-Dantokotha Dental is a made-up clinic. Its doctors, prices and bookings are sample data,
-and bookings are kept only in the visitor's own browser.
+Both sites are made-up demos. Doctors, clinics, prices and bookings are sample data.
 
 ## Run it
 
@@ -16,29 +14,102 @@ You need Node.js 22 or newer. There is nothing to install.
 npm start
 ```
 
-Open http://127.0.0.1:8080/. Run the tests with `npm test`.
+- Clinic: http://127.0.0.1:8080/
+- Directory: http://localhost:8081/
 
-## What works now
+The two host names matter. The browser treats them as two different sites, as they would be online.
 
-- Pick what is wrong and see the earliest free times with a suitable dentist.
-- Book a time, look it up with its code and mobile number, and cancel it.
-- Switch between English and Bangla. Phone numbers can be typed in either script.
+To use the chat, open **AI model settings** under it and add your own key. The key stays in your
+browser and goes only to the AI provider you pick. On `127.0.0.1` and `localhost` the runtime also keeps it in a
+cookie, so when you finish, select **Delete setup** under **Advanced settings** and close the tab.
+
+Your messages, and the clinic data the agents read, go to that provider. If you book in the chat,
+that includes the patient's name and number. To avoid that, ask the assistant to put a time on the
+page and fill in the form yourself.
+
+## What it does
+
+- **Three agents.** The reception agent talks to the visitor. Only the scheduler can book or cancel.
+  The treatment guide explains treatments and prices, and never diagnoses.
+- **Real actions.** The agents call the same code as the page's buttons, so they follow the same rules
+  and the page shows the result.
+- **A yes before anything final.** Booking and cancelling open a dialog with the clinic's own record of
+  the time, doctor, patient and fee.
+- **Two linked sites.** The clinic can ask the directory which clinics open on a Friday. The directory
+  can ask the clinic for its free times. Each message needs the visitor's approval.
+- **The consent pack.** A small, reusable part that asks these questions in the visitor's language.
+
+## The consent pack
+
+The standard browser runtime asks for permission in English only, and its card shows the first 140
+characters of a message even though the other site gets all of it. `consent-pack/` replaces that card
+through the runtime's own hook. It shows the whole message, in Bangla or English. No runtime file changes.
+
+To use it on your own agentic site, copy the folder, link `consent-pack.css` and add this after `boot()`:
+
+```js
+import { ConsentPack } from "./consent-pack/consent-pack.js";
+
+new ConsentPack({
+  language: () => "bn",
+  chat: () => document.querySelector("#ns-msgs"),
+}).install(engine);
+```
+
+To add a language, translate the `en` words in `consent-pack/words.js`. The tests fail if a word or a
+placeholder is missing.
+
+## Linked sites
+
+| Site | Network address | Shares with other sites |
+| --- | --- | --- |
+| Clinic | `/dantokotha_front_desk` | Clinic facts, free times, treatment guide |
+| Directory | `/dhaka_dental_directory` | Areas, clinic search |
+
+Any site may call these reads, because they return only what the public pages show. Booking,
+cancelling and looking up an appointment are never shared. The agents are told never to put a name,
+number or booking code in a message to another site. The runtime does not enforce that, which is why
+the card shows the whole message.
+
+## Test it
+
+```shell
+npm test
+node tools/build.mjs --check
+```
+
+The tests run the real runtime with a scripted model, so they need no key. `docs/CONFORMANCE.md` has the
+official checker's results.
+
+## Put it online
+
+The sites need two different https addresses.
+
+```shell
+node tools/build.mjs --clinic https://your-clinic.example --directory https://your-directory.example
+```
+
+This writes `dist/clinic` and `dist/directory`. Upload each to its own address. The `_headers` files set the
+headers other sites need, on Netlify and Cloudflare Pages.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `clinic/` | The website: plain HTML, CSS and JavaScript |
-| `clinic/data/treatments.json` | Treatments, price ranges and urgent-care advice in both languages |
+| `clinic/`, `directory/` | The two websites: plain HTML, CSS and JavaScript |
+| `clinic/dantokotha_front_desk.hocon` | The clinic's three agents |
+| `clinic/site-actions.js` | What the agents can do on the page |
 | `clinic/js/appointment-book.js` | The booking rules |
-| `clinic/js/clinic-page.js` | Connects the page to the rules; the agents will call the same operations |
-| `docs/SPEC_NOTES.md` | Summary of the agentic web spec |
-| `tests/` | Node tests |
-| `tools/serve_site.mjs` | Local server, copied unchanged from the [agentic-web repo](https://github.com/cognizant-ai-labs/agentic-web) (Apache-2.0) |
+| `*/bridge/bridge-actions.js` | What each site shares with others |
+| `consent-pack/` | The reusable permission questions |
+| `tools/build.mjs` | Copies the shared parts into both sites and builds the networks |
+| `vendor/agentify/` | Unchanged runtime and scripts from [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (Apache-2.0) |
+| `docs/` | Spec notes, conformance results, demo script and write-up |
 
 ## AI tools used
 
-Claude Code wrote code, tests and documentation with me. See `BUILD_LOG.md`.
+Claude Code wrote most of the code, tests and documentation, directed by me. See `BUILD_LOG.md`.
+The page design followed the [unslop](https://github.com/heydamir/unslop) guide by Damir Sokolovsky (CC BY 4.0).
 
 ## License
 

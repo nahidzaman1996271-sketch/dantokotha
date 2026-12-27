@@ -6,7 +6,7 @@ function browserStorage() {
   try { return window.localStorage; } catch { return null; }
 }
 
-/** Starts the page. The clinic's agents will use App.ready to reach the same page object. */
+/** Starts the page. The clinic's agents reach the same page object through App.ready. */
 export class App {
   static page = null;
 
@@ -27,4 +27,5 @@ export class App {
   }
 }
 
-App.ready = App.start();
+// Tests import this file in Node, where there is no page to start.
+App.ready = typeof document === "undefined" ? Promise.resolve(null) : App.start();

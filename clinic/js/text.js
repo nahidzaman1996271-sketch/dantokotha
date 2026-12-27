@@ -2,9 +2,18 @@
 const WORDS = {
   en: {
     skip: "Skip to the appointments", brand: "Dantokotha Dental", title: "Dantokotha Dental, Dhaka",
-    demoNote: "Demo clinic. The doctors, prices and bookings are made up, and bookings stay in this browser.",
+    demoNote: "Demo clinic. The doctors, prices and bookings are made up, and bookings are saved only in this browser.",
+    navAsk: "Ask the front desk", askTitle: "Ask the front desk",
+    askText: "Write in Bangla or English. The assistant can find a time, book it, cancel it, explain a treatment or ask the Dhaka clinic directory about another clinic. You approve every booking, every cancellation and every message to another site.",
+    askPrivacy: "Your messages go to the AI provider you choose in the settings. To keep your name and number out of the chat, ask it to put a time on this page and fill in the form yourself.",
+    askConnected: "Connected to this page.", askNeedsKey: "To start, add your AI provider key in the settings below the chat.",
+    askFailed: "The assistant could not load. The rest of the page still works.",
+    askGreeting: "Tell me what is wrong and when you can come, in Bangla or English. I can find a time, book or cancel for you.",
+    bookAskTitle: "Book this appointment?", bookAskText: "The clinic will hold this time for the patient.", bookAskNo: "Don't book",
+    cancelAskTitle: "Cancel this appointment?", cancelAskText: "The time goes to someone else. This can't be undone.",
+    when: "When", slipPhone: "Mobile",
     navTreatments: "Treatments", navDoctors: "Doctors", navManage: "My appointment",
-    heroTitle: "What's wrong with your tooth?", heroText: "Pick the closest answer. We'll show the earliest dentist who can help.",
+    heroTitle: "What's wrong with your tooth?", heroText: "Pick the closest answer to see who can help soonest.",
     slotsTitle: "Earliest free times", dayLabel: "Day", anyDay: "Any day", noSlots: "No free times on this day. Try another day.",
     slotsFound: "{n} free times shown",
     bookTitle: "Who is the appointment for?", nameLabel: "Patient's name", phoneLabel: "Mobile number",
@@ -32,9 +41,18 @@ const WORDS = {
   },
   bn: {
     skip: "অ্যাপয়েন্টমেন্টে যান", brand: "দন্তকথা ডেন্টাল", title: "দন্তকথা ডেন্টাল, ঢাকা",
-    demoNote: "ডেমো ক্লিনিক। ডাক্তার, মূল্য ও বুকিং সবই কাল্পনিক, আর বুকিং শুধু এই ব্রাউজারেই থাকে।",
+    demoNote: "ডেমো ক্লিনিক। ডাক্তার, মূল্য ও বুকিং সবই কাল্পনিক, আর বুকিং শুধু এই ব্রাউজারেই সেভ হয়।",
+    navAsk: "রিসেপশনে জিজ্ঞাসা", askTitle: "রিসেপশনে জিজ্ঞাসা করুন",
+    askText: "বাংলা বা ইংরেজিতে লিখুন। সহকারী সময় খুঁজে দিতে, অ্যাপয়েন্টমেন্ট নিতে বা বাতিল করতে, চিকিৎসা বুঝিয়ে বলতে, কিংবা অন্য ক্লিনিকের জন্য ঢাকার ক্লিনিক তালিকায় খোঁজ নিতে পারে। প্রতিটি বুকিং, বাতিল ও অন্য সাইটে পাঠানো বার্তা আপনার অনুমতি নিয়েই হয়।",
+    askPrivacy: "আপনার বার্তা সেটিংসে বেছে নেওয়া AI সেবাদাতার কাছে যায়। নাম ও নম্বর চ্যাটে দিতে না চাইলে সময়টি এই পেজে বসিয়ে দিতে বলুন, তারপর ফর্মটি নিজে পূরণ করুন।",
+    askConnected: "এই পেজের সঙ্গে যুক্ত আছে।", askNeedsKey: "শুরু করতে চ্যাটের নিচের সেটিংসে আপনার AI সেবাদাতার কী দিন।",
+    askFailed: "সহকারী লোড হয়নি। পেজের বাকি সব কাজ করছে।",
+    askGreeting: "কী সমস্যা আর কবে আসতে পারবেন, বাংলা বা ইংরেজিতে লিখুন। আমি সময় খুঁজে দিতে, অ্যাপয়েন্টমেন্ট নিতে বা বাতিল করতে পারি।",
+    bookAskTitle: "এই অ্যাপয়েন্টমেন্টটি নেবেন?", bookAskText: "ক্লিনিক এই সময়টি রোগীর জন্য রেখে দেবে।", bookAskNo: "নেব না",
+    cancelAskTitle: "অ্যাপয়েন্টমেন্টটি বাতিল করবেন?", cancelAskText: "সময়টি অন্য কেউ পেয়ে যাবেন। এটি আর ফেরানো যাবে না।",
+    when: "সময়", slipPhone: "মোবাইল",
     navTreatments: "চিকিৎসা", navDoctors: "ডাক্তার", navManage: "আমার অ্যাপয়েন্টমেন্ট",
-    heroTitle: "দাঁতে কী সমস্যা হচ্ছে?", heroText: "সবচেয়ে কাছের উত্তরটি বেছে নিন। কোন ডাক্তারকে সবচেয়ে আগে দেখানো যাবে, তা দেখাচ্ছি।",
+    heroTitle: "দাঁতে কী সমস্যা হচ্ছে?", heroText: "সবচেয়ে কাছের উত্তরটি বেছে নিন, কোন ডাক্তারকে সবার আগে দেখানো যাবে তা দেখুন।",
     slotsTitle: "সবচেয়ে আগের খালি সময়", dayLabel: "দিন", anyDay: "যেকোনো দিন", noSlots: "এই দিনে কোনো সময় খালি নেই। অন্য দিন দেখুন।",
     slotsFound: "{n}টি খালি সময় দেখানো হচ্ছে",
     bookTitle: "কার জন্য অ্যাপয়েন্টমেন্ট?", nameLabel: "রোগীর নাম", phoneLabel: "মোবাইল নম্বর",
@@ -80,10 +98,10 @@ export class Text {
     return this.language === "bn" ? String(value).replace(/\d/g, (d) => String.fromCharCode(0x09e6 + Number(d))) : String(value);
   }
 
-  /** "৳1,500" or "১,৫০০ টাকা". The ৳ sign is tiny in many Bangla fonts, so Bangla uses the word. */
+  /** "Tk 1,500" or "১,৫০০ টাকা". The ৳ sign is hard to read in the fonts Windows has. */
   money(taka, upTo = null) {
-    const amounts = [taka, upTo].filter((n) => n !== null).map((n) => this.digits(n.toLocaleString("en-IN")));
-    return this.language === "bn" ? `${amounts.join(" – ")} টাকা` : amounts.map((n) => `৳${n}`).join(" – ");
+    const amounts = [taka, upTo].filter((n) => n !== null).map((n) => this.digits(n.toLocaleString("en-IN"))).join(" – ");
+    return this.language === "bn" ? `${amounts} টাকা` : `Tk ${amounts}`;
   }
 
   date(date, style = "short") {

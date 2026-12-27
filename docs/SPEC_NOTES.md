@@ -27,7 +27,7 @@ Other sites' browsers must be able to read these files, so the host sends
 - Report a timeout after a write started as an **unknown outcome**, and never repeat it by itself.
 
 The reference runtime opens a confirmation only for actions marked `irreversible`.
-Booking and cancelling will both be marked that way.
+Booking and cancelling are both marked that way.
 
 ## Calling another site (§3.2, §5)
 
@@ -47,7 +47,7 @@ requests. A site may also offer a default router that it pays for.
 
 ## Interoperability list (§6)
 
-Tracked in `CONFORMANCE.md` once the agents exist (from M2).
+Results are in `CONFORMANCE.md`.
 
 1. Publish a two-agent network and a manifest over HTTPS.
 2. Load and run it in a browser.
@@ -63,4 +63,4 @@ Tracked in `CONFORMANCE.md` once the agents exist (from M2).
   in English and Bangla is one tap away.
 - Network and agent names use ASCII letters only.
 - The runtime has no translation support. Its permission cards are English only, which is
-  the gap our Bangla consent pack fills (M5).
+  the gap our Bangla consent pack fills.

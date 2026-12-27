@@ -1,0 +1,81 @@
+{
+  "brand": "Dhaka Dental Directory",
+  "networks": [
+    {
+      "name": "dhaka_dental_directory",
+      "front_man": "directory_guide",
+      "hocon": "./dhaka_dental_directory.network.json",
+      "description": "Ask which dental clinic in Dhaka fits your area, day and treatment.",
+      "tags": [
+        "agentified-website",
+        "dental",
+        "bangla"
+      ],
+      "sample_queries": [
+        "Which clinics in Mirpur are open on Friday?",
+        "Who does dental implants, and what is the visit fee?",
+        "কোন ক্লিনিকে হুইলচেয়ার নিয়ে ঢোকা যায়?",
+        "When is the next free time for tooth pain at Dantokotha Dental?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "dantokotha-agent-mcp/v1",
+    "network": "dhaka_dental_directory",
+    "front_man": "directory_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b1d1c"
+  },
+  "linking": {
+    "protocol": "dantokotha-link/v1",
+    "exports": [
+      {
+        "network": "dhaka_dental_directory",
+        "front_man": "directory_guide",
+        "aliases": [
+          "dhaka_dental_directory",
+          "directory_guide"
+        ],
+        "url": "dhaka_dental_directory"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_directory_state",
+      "search_clinics",
+      "filter_list_on_page"
+    ]
+  }
+}

@@ -8,8 +8,8 @@ const LANGUAGE_KEY = "dantokotha.language";
  * Connects index.html to the appointment book.
  *
  * The public operations (findSlots, book, lookUp, cancel) each run one step and redraw the
- * page. The buttons call them now, and the clinic's agents will call the same ones, so
- * both follow one set of rules. Moving focus stays in the button handlers.
+ * page. The buttons and the clinic's agents (site-actions.js) call the same ones, so both follow
+ * one set of rules. Moving focus stays in the button handlers.
  */
 export class ClinicPage {
   constructor(doc, book, info, storage = null) {
@@ -75,6 +75,22 @@ export class ClinicPage {
   lookUp(request) { return this.showManaged(this.appointments.lookUp(request)); }
   cancel(request) { return this.showManaged(this.appointments.cancel(request)); }
 
+  /** Show the times for a treatment, and put one of them in the form when given. */
+  showTimes({ treatmentId, date = null, doctorId = null, time = null }) {
+    if (time !== null) {
+      const free = this.appointments.checkSlot({ treatmentId, doctorId, date, time });
+      if (!free.ok) return this.explain(free);
+    }
+    const result = this.findSlots({ treatmentId, date });
+    if (result.ok && time !== null) this.holdSlot({ doctorId, date, time });
+    return result;
+  }
+
+  /** The same checks book() and cancel() make, for the confirmation dialog. They change nothing. */
+  checkBooking(request) { return this.explained(this.appointments.checkBooking(request)); }
+  checkCancel(request) { return this.explained(this.appointments.checkCancel(request)); }
+  explained(result) { return result.ok ? result : this.explain(result); }
+
   // --- Handlers' helpers ---------------------------------------------------------
 
   showManaged(result) {
@@ -105,11 +121,16 @@ export class ClinicPage {
 
   formValues(form) { return Object.fromEntries(new FormData(this.byId(`${form}-form`))); }
 
-  chooseSlot(slot) {
+  /** Put one free time in the booking form. Nothing is booked. */
+  holdSlot(slot) {
     this.draft = { treatmentId: this.search.treatmentId, ...slot };
     this.booked = null;
     this.errors.book = null;
     this.render();
+  }
+
+  chooseSlot(slot) {
+    this.holdSlot(slot);
     this.byId("booking-title").focus();
     this.byId("booking").scrollIntoView({ block: "nearest" });
   }
@@ -132,6 +153,7 @@ export class ClinicPage {
     this.renderTreatments();
     this.renderDoctors();
     this.renderManage();
+    this.onRender?.();
   }
 
   renderConcerns() {
@@ -153,19 +175,32 @@ export class ClinicPage {
     picker.replaceChildren(...options);
     picker.value = this.search.date ?? "";
 
-    const result = appointments.findSlots(this.search);
+    const result = appointments.findSlots({ ...this.search, limit: 12 });
     const slots = result.ok ? result.slots : [];
     this.byId("slots-note").textContent = slots.length ? `${text.of(treatment.name)}: ${this.priceRange(treatment)}` : text.get("noSlots");
     this.byId("slots-status").textContent = slots.length ? text.get("slotsFound", { n: text.digits(slots.length) }) : text.get("noSlots");
-    this.redraw("slots", slots.map((slot) => {
-      const doctor = appointments.doctor(slot.doctorId);
-      const button = this.button("", () => this.chooseSlot(slot));
-      button.dataset.key = `${slot.doctorId} ${slot.date} ${slot.time}`;
-      button.className = "slot";
-      button.setAttribute("aria-pressed", String(Boolean(this.draft) && ["doctorId", "date", "time"].every((k) => this.draft[k] === slot[k])));
-      button.append(this.el("strong", text.time(slot.time)), this.el("span", text.date(slot.date)), this.el("span", text.of(doctor.name)));
-      return button;
-    }));
+    const days = new Map();
+    for (const slot of slots) {
+      if (!days.has(slot.date)) {
+        const row = this.el("div", null, "day");
+        row.append(this.el("h3", text.date(slot.date)), this.el("div", null, "times"));
+        days.set(slot.date, row);
+      }
+      days.get(slot.date).lastChild.append(this.slotButton(slot));
+    }
+    this.redraw("slots", [...days.values()]);
+  }
+
+  slotButton(slot) {
+    const { text } = this;
+    const doctor = text.of(this.appointments.doctor(slot.doctorId).name);
+    const button = this.button("", () => this.chooseSlot(slot));
+    button.dataset.key = `${slot.doctorId} ${slot.date} ${slot.time}`;
+    button.className = "slot";
+    button.setAttribute("aria-label", `${text.date(slot.date)}, ${text.time(slot.time)}, ${doctor}`);
+    button.setAttribute("aria-pressed", String(Boolean(this.draft) && ["doctorId", "date", "time"].every((k) => this.draft[k] === slot[k])));
+    button.append(this.el("strong", text.time(slot.time)), this.el("span", doctor));
+    return button;
   }
 
   renderBooking() {

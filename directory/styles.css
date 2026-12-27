@@ -1,0 +1,34 @@
+/* A printed listing: ink on paper, no accent colour. */
+:root { --ink: #1b1d1c; --second: #505552; --rule: #d9dcda; --rule-strong: #868c88; --paper: #fff; --shade: #f3f4f3; --green: var(--ink); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 "Segoe UI", "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif; }
+header, main, footer { width: min(60rem, 100% - 32px); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 16px 0; border-bottom: 3px double var(--ink); }
+header p, li p, li h2 { margin: 0; }
+.name { font-weight: 600; }
+h1, h2 { font-weight: 600; line-height: 1.3; }
+h1 { font-size: 2rem; margin: 40px 0 20px; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+button, select, input { font: inherit; color: inherit; min-height: 44px; border-radius: 4px; border: 1px solid var(--rule-strong); background: var(--paper); padding: 8px 12px; }
+button { cursor: pointer; }
+button:hover { background: var(--shade); }
+#filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+#filters label { display: grid; gap: 4px; }
+#filters .check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.check input { min-height: 0; width: 20px; height: 20px; }
+#count { margin: 24px 0 8px; font-weight: 600; }
+#clinics { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+#clinics li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 9rem; gap: 8px 32px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+#clinics h2 { font-size: 1.125rem; }
+#clinics h2 span { font-weight: 400; color: var(--second); }
+#clinics p + p { color: var(--second); }
+#assistant { margin-top: 64px; }
+#assistant > p { max-width: 65ch; margin: 4px 0; }
+#agent-app .ns-chat button:not(.consent-decline, .consent-always), #agent-app .consent-allow { font-weight: 600; }
+.consent-allow { background: var(--ink); color: #fff; }
+footer { margin-top: 64px; padding: 16px 0 32px; border-top: 1px solid var(--rule); color: var(--second); }
+@media (max-width: 44rem) {
+  #clinics li { grid-template-columns: minmax(0, 1fr); }
+  #filters label, #filters select { width: 100%; }
+}

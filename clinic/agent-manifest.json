@@ -1,0 +1,87 @@
+{
+  "brand": "Dantokotha Dental front desk",
+  "networks": [
+    {
+      "name": "dantokotha_front_desk",
+      "front_man": "dantokotha_reception",
+      "hocon": "./dantokotha_front_desk.network.json",
+      "description": "Ask in Bangla or English to find, book or cancel an appointment, learn about a treatment, or find another clinic in Dhaka.",
+      "tags": [
+        "agentified-website",
+        "dental",
+        "bangla"
+      ],
+      "sample_queries": [
+        "My tooth hurts. Who can see me soonest, and what will it cost?",
+        "আমার দাঁতে ব্যথা। শনিবার বিকেলে কোন ডাক্তার আছেন?",
+        "What is a root canal, and how many visits does it take?",
+        "I need a dentist on Friday near Mirpur. Can another clinic help?",
+        "Can you prescribe an antibiotic for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "dantokotha-agent-mcp/v1",
+    "network": "dantokotha_front_desk",
+    "front_man": "dantokotha_reception",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1a5a43"
+  },
+  "linking": {
+    "protocol": "dantokotha-link/v1",
+    "exports": [
+      {
+        "network": "dantokotha_front_desk",
+        "front_man": "dantokotha_reception",
+        "aliases": [
+          "dantokotha_front_desk",
+          "dantokotha_reception"
+        ],
+        "url": "dantokotha_front_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_clinic_state",
+      "find_free_times",
+      "get_treatment_guide",
+      "show_times_on_page",
+      "set_page_language",
+      "look_up_appointment",
+      "book_appointment",
+      "cancel_appointment"
+    ]
+  }
+}
