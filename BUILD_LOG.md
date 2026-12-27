@@ -9,3 +9,4 @@
 - **2026-12-28, M7:** README, demo script, Devpost draft and submission checklist. Code, tests and docs for M2 to M7 written by Claude Code.
 - **2026-12-28, demo film:** Draft cut made with HyperFrames from recordings of the real site. The AI replies in it are scripted and labelled as a draft. Sound effects from Pixabay. Voice and real-model footage still to come.
 - **2026-12-28, team:** SM Kaif joined. The work up to here was done by Nahid with Claude Code.
+- **2026-12-28, team:** Mahmuda and Ifti joined. No work from them yet.

@@ -4,15 +4,15 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 
 ## Only you can do these
 
-- [ ] Nahid and Kaif each join the challenge on Devpost and accept its rules. Each must be a legal adult.
-- [ ] Choose who submits for the team, and add the other person to the Devpost project.
-- [ ] Kaif does a real part of the work, and the write-up says what it was.
+- [ ] Nahid, Kaif, Mahmuda and Ifti each join the challenge on Devpost and accept its rules. Each must be a legal adult.
+- [ ] Choose who submits for the team, and add the other three to the Devpost project.
+- [ ] Everyone does a real part of the work, and the write-up says what it was.
 - [ ] Get a key from an AI provider. Paste it only into the site's settings panel.
 - [ ] Try the chat with the real model, in both languages. Use the questions in `DEMO_SCRIPT.md`.
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
 - [ ] Create the hosting account, if you don't have one.
 - [ ] Say yes to making the GitHub repository public and putting the two sites online.
-- [ ] Record a voice, Nahid's or Kaif's, for the video. No AI or cloned voice (lines in `D:\hyperframes\dantokotha-video\VOICEOVER.md`).
+- [ ] One team member records the voice for the video. No AI or cloned voice (lines in `D:\hyperframes\dantokotha-video\VOICEOVER.md`).
 - [ ] Upload the finished video to YouTube as **public**.
 
 ## After the sites are online
