@@ -7,3 +7,4 @@
 - **2026-12-28, M5:** Consent pack in Bangla and English, used by both sites.
 - **2026-12-28, M6:** 49 tests pass. The official checker passes both sites locally. No real AI model has been used yet. Details in `docs/CONFORMANCE.md`.
 - **2026-12-28, M7:** README, demo script, Devpost draft and submission checklist. Code, tests and docs for M2 to M7 written by Claude Code.
+- **2026-12-28, demo film:** Draft cut made with HyperFrames from recordings of the real site. The AI replies in it are scripted and labelled as a draft. Sound effects from Pixabay. Voice and real-model footage still to come.

@@ -10,12 +10,14 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
 - [ ] Create the hosting account, if you don't have one.
 - [ ] Say yes to making the GitHub repository public and putting the two sites online.
-- [ ] Record the video in your own voice and upload it to YouTube as **public**.
+- [ ] Record your voice for the video (lines in `D:\hyperframes\dantokotha-video\VOICEOVER.md`).
+- [ ] Upload the finished video to YouTube as **public**.
 
 ## After the sites are online
 
 - [ ] Run the official checker on both public addresses and update `CONFORMANCE.md`.
 - [ ] Open both sites in a private window and on a phone.
+- [ ] Record the film's chat again with the real model, so it no longer says "Draft".
 - [ ] Fill in the brackets in `DEVPOST_WRITEUP.md`.
 - [ ] Take the screenshots.
 - [ ] Check every link while signed out, then submit.
