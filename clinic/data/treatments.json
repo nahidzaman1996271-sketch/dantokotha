@@ -1,0 +1,54 @@
+{
+  "note": {
+    "en": "Sample prices for a made-up clinic. This is general information, not medical advice.",
+    "bn": "এটি একটি কাল্পনিক ক্লিনিকের নমুনা মূল্য। এটি সাধারণ তথ্য, চিকিৎসা পরামর্শ নয়।"
+  },
+  "urgent": {
+    "en": "Go to a hospital emergency department now, or call 999, if you have trouble breathing or swallowing, swelling that is spreading in your face or neck, or bleeding that will not stop.",
+    "bn": "শ্বাস নিতে বা গিলতে কষ্ট হলে, মুখ বা গলার ফোলা ছড়াতে থাকলে, অথবা রক্তপাত বন্ধ না হলে এখনই হাসপাতালের জরুরি বিভাগে যান বা ৯৯৯ নম্বরে কল করুন।"
+  },
+  "treatments": [
+    {
+      "id": "tooth-pain",
+      "concern": { "en": "My tooth hurts", "bn": "দাঁতে ব্যথা" },
+      "name": { "en": "Tooth pain visit", "bn": "দাঁত ব্যথার চিকিৎসা" },
+      "about": { "en": "The dentist finds the cause of the pain and explains your options. An X-ray may be needed.", "bn": "দন্তচিকিৎসক ব্যথার কারণ খুঁজে বের করে কী কী করা যায় তা বুঝিয়ে বলবেন। এক্স-রে লাগতে পারে।" },
+      "priceMin": 500, "priceMax": 1500, "visits": 1, "doctors": ["nusrat", "tanvir"]
+    },
+    {
+      "id": "scaling",
+      "concern": { "en": "Bleeding gums or cleaning", "bn": "মাড়ি থেকে রক্ত বা স্কেলিং" },
+      "name": { "en": "Scaling and polishing", "bn": "স্কেলিং ও পলিশিং" },
+      "about": { "en": "Removes hardened plaque that brushing cannot. Teeth can feel sensitive for a few days.", "bn": "ব্রাশে না ওঠা শক্ত পাথর পরিষ্কার করা হয়। কয়েক দিন দাঁত শিরশির করতে পারে।" },
+      "priceMin": 1500, "priceMax": 3000, "visits": 1, "doctors": ["nusrat"]
+    },
+    {
+      "id": "filling",
+      "concern": { "en": "A hole or broken tooth", "bn": "দাঁতে গর্ত বা ভাঙা দাঁত" },
+      "name": { "en": "Tooth-coloured filling", "bn": "দাঁতের রঙের ফিলিং" },
+      "about": { "en": "Cleans out the decay and rebuilds the tooth in a matching colour.", "bn": "ক্ষয় হওয়া অংশ পরিষ্কার করে দাঁতের রঙের সঙ্গে মিলিয়ে ভরাট করা হয়।" },
+      "priceMin": 1200, "priceMax": 3000, "visits": 1, "doctors": ["nusrat", "tanvir"]
+    },
+    {
+      "id": "root-canal",
+      "concern": { "en": "I was told I need a root canal", "bn": "রুট ক্যানেল করতে বলা হয়েছে" },
+      "name": { "en": "Root canal treatment", "bn": "রুট ক্যানেল চিকিৎসা" },
+      "about": { "en": "Cleans and seals the inside of an infected tooth so it can be kept. A crown is priced separately.", "bn": "সংক্রমিত দাঁতের ভেতর পরিষ্কার করে বন্ধ করা হয়, যাতে দাঁতটি রাখা যায়। ক্রাউনের খরচ আলাদা।" },
+      "priceMin": 5000, "priceMax": 12000, "visits": 2, "doctors": ["tanvir"]
+    },
+    {
+      "id": "braces",
+      "concern": { "en": "Crooked teeth", "bn": "আঁকাবাঁকা দাঁত" },
+      "name": { "en": "Braces consultation", "bn": "ব্রেসের পরামর্শ" },
+      "about": { "en": "A first look at how your teeth meet, with a plan and a written cost if braces would help.", "bn": "দাঁতের অবস্থান দেখে ব্রেস লাগবে কি না জানানো হয়, সঙ্গে পরিকল্পনা ও লিখিত খরচ।" },
+      "priceMin": 800, "priceMax": 2000, "visits": 1, "doctors": ["farhana"]
+    },
+    {
+      "id": "child-visit",
+      "concern": { "en": "It's for my child", "bn": "আমার সন্তানের জন্য" },
+      "name": { "en": "Child's dental visit", "bn": "শিশুর দাঁতের চেকআপ" },
+      "about": { "en": "A gentle check of your child's teeth, with advice on brushing and food. A parent stays in the room.", "bn": "যত্ন নিয়ে শিশুর দাঁত দেখা হয়, সঙ্গে ব্রাশ ও খাবারের পরামর্শ। অভিভাবক সঙ্গে থাকবেন।" },
+      "priceMin": 600, "priceMax": 1200, "visits": 1, "doctors": ["mitu"]
+    }
+  ]
+}

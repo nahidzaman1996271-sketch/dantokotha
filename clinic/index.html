@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dantokotha Dental, Dhaka</title>
+  <meta name="description" content="Demo dental clinic in Dhaka. Tell us what is wrong and see the earliest free appointment, in Bangla or English.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to the appointments</a>
+  <p class="demo-note" data-t="demoNote">Demo clinic. The doctors, prices and bookings are made up, and bookings stay in this browser.</p>
+
+  <header class="top">
+    <a class="brand" href="#main"><img src="favicon.svg" alt="" width="34" height="34"><span data-t="brand">Dantokotha Dental</span></a>
+    <nav aria-label="Main">
+      <a href="#treatments" data-t="navTreatments">Treatments</a>
+      <a href="#doctors" data-t="navDoctors">Doctors</a>
+      <a href="#manage" data-t="navManage">My appointment</a>
+    </nav>
+    <button id="language" type="button" lang="bn">বাংলা</button>
+  </header>
+
+  <main id="main">
+    <section class="finder" aria-labelledby="finder-title">
+      <div class="ask">
+        <h1 id="finder-title" data-t="heroTitle">What's wrong with your tooth?</h1>
+        <p data-t="heroText">Pick the closest answer. We'll show the earliest dentist who can help.</p>
+        <div id="concerns" class="concerns" role="group" aria-labelledby="finder-title"></div>
+      </div>
+      <div class="results">
+        <div class="results-head">
+          <h2 id="slots-title" data-t="slotsTitle">Earliest free times</h2>
+          <label><span data-t="dayLabel">Day</span> <select id="day"></select></label>
+        </div>
+        <p id="slots-note" class="quiet"></p>
+        <div id="slots" class="slots" role="group" aria-labelledby="slots-title"></div>
+        <p id="slots-status" class="visually-hidden" role="status"></p>
+      </div>
+    </section>
+
+    <section id="booking" class="booking" aria-labelledby="booking-title" hidden>
+      <div id="slip" class="slip"></div>
+      <form id="book-form" novalidate>
+        <h2 id="booking-title" tabindex="-1" data-t="bookTitle">Who is the appointment for?</h2>
+        <label for="book-name" data-t="nameLabel">Patient's name</label>
+        <input id="book-name" name="name" autocomplete="name" maxlength="60" aria-describedby="book-name-error">
+        <p class="error" id="book-name-error"></p>
+        <label for="book-phone" data-t="phoneLabel">Mobile number</label>
+        <input id="book-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="01XXXXXXXXX" aria-describedby="book-phone-error">
+        <p class="error" id="book-phone-error"></p>
+        <p class="error" id="book-form-error" role="alert"></p>
+        <div class="buttons">
+          <button type="submit" data-t="bookButton">Book this appointment</button>
+          <button type="button" class="plain" id="book-back" data-t="backButton">Choose another time</button>
+        </div>
+      </form>
+      <div id="booked" class="booked" hidden>
+        <h2 id="booked-title" tabindex="-1" data-t="bookedTitle">Your appointment is booked</h2>
+        <p data-t="bookedText">Keep this code. You need it with your mobile number to see or cancel the appointment.</p>
+      </div>
+    </section>
+
+    <aside class="urgent" aria-labelledby="urgent-title">
+      <h2 id="urgent-title" data-t="urgentTitle">When not to wait for an appointment</h2>
+      <p id="urgent-text"></p>
+    </aside>
+
+    <section id="treatments" aria-labelledby="treatments-title">
+      <h2 id="treatments-title" data-t="treatmentsTitle">Treatments and what they cost</h2>
+      <p id="treatments-note" class="quiet"></p>
+      <div id="treatment-list" class="treatments"></div>
+    </section>
+
+    <section id="doctors" aria-labelledby="doctors-title">
+      <h2 id="doctors-title" data-t="doctorsTitle">Doctors and visiting hours</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="doctors-title">
+        <table>
+          <thead><tr>
+            <th scope="col" data-t="colDoctor">Doctor</th><th scope="col" data-t="colDays">Days</th>
+            <th scope="col" data-t="colHours">Hours</th><th scope="col" data-t="colFee">Visit fee</th>
+          </tr></thead>
+          <tbody id="doctor-rows"></tbody>
+        </table>
+      </div>
+      <p class="quiet" data-t="closedNote">The clinic is closed on Fridays.</p>
+    </section>
+
+    <section id="manage" class="manage" aria-labelledby="manage-title">
+      <div>
+        <h2 id="manage-title" data-t="manageTitle">See or cancel your appointment</h2>
+        <form id="manage-form" novalidate>
+          <label for="manage-code" data-t="codeLabel">Appointment code</label>
+          <input id="manage-code" name="code" maxlength="12" placeholder="DK-XXXXX" autocomplete="off" aria-describedby="manage-code-error">
+          <p class="error" id="manage-code-error"></p>
+          <label for="manage-phone" data-t="phoneLabel">Mobile number</label>
+          <input id="manage-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="01XXXXXXXXX" aria-describedby="manage-phone-error">
+          <p class="error" id="manage-phone-error"></p>
+          <button type="submit" data-t="lookUpButton">Show my appointment</button>
+        </form>
+      </div>
+      <div id="manage-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><p data-t="footer">Dantokotha Dental is a made-up clinic, built for the Open Agentic Web Challenge.</p></footer>
+</body>
+</html>
