@@ -1,6 +1,6 @@
 # Devpost write-up (draft)
 
-Read this through and change anything that doesn't sound like you. Fill in the parts in [brackets].
+Read this through together and change anything that doesn't sound like you. Fill in the parts in [brackets].
 
 **Project name:** Dantokotha
 
@@ -9,8 +9,8 @@ Read this through and change anything that doesn't sound like you. Fill in the p
 ## Inspiration
 
 Agentic websites are careful about permission: before an agent contacts another site, the visitor must agree. But the
-standard browser runtime asks that question in English. If you can't read the question, your "yes" means little. I live
-in Dhaka, where many people are more comfortable in Bangla, so I built a site where every permission question can be
+standard browser runtime asks that question in English. If you can't read the question, your "yes" means little. We live
+in Dhaka, where many people are more comfortable in Bangla, so we built a site where every permission question can be
 read in Bangla.
 
 ## What it does
@@ -22,31 +22,33 @@ Dantokotha is a made-up dental clinic. You can use it as a normal website, or as
 - The directory can ask the clinic for free times in the same way.
 - If you don't want to type your phone number in a chat, the agent puts the time on the page and you fill in the form.
 
-## How I built it
+## How we built it
 
 Both sites are plain HTML, CSS and JavaScript with no framework and no server of their own. They use the unchanged browser runtime from
 the agentic-web repository. Three agents run the clinic: reception, a scheduler and a treatment guide. Only the scheduler
 can book or cancel. The agents call the same functions as the page's buttons, so they can't invent a time or a doctor.
 
-The part I'd like others to reuse is the **consent pack**. It plugs into the runtime's own hook, so no runtime file changes. It shows
+The part we'd like others to reuse is the **consent pack**. It plugs into the runtime's own hook, so no runtime file changes. It shows
 the permission card and the confirmation dialog in the visitor's language. It also shows the whole message; the standard card stops at 140 characters.
 Adding a language means translating one short list, and a test tells you if you missed a word.
 
-Claude Code wrote most of the code, tests and documentation under my direction.
+Claude Code wrote most of the code, tests and documentation under our direction.
+
+**Team:** Nahid Ibn Zaman: [what you did]. SM Kaif: [what Kaif did].
 
 ## Challenges
 
 - Bangla is not only a translation. Times are said with the part of the day first, phone numbers can be typed in Bangla digits, and the taka sign is hard to read in common fonts.
 - A booking that times out may or may not have happened. The agents are told to say so and never to retry, and the booking code refuses a second appointment for the same number and time.
 
-## What I'm proud of
+## What we're proud of
 
 - Both sites pass the official Stage 1 checker. [Confirm again on the public addresses.]
 - Nothing from the other site loads until the visitor agrees.
 
-## What I learned
+## What we learned
 
-[Two or three sentences in your own words.]
+[Two or three sentences in your own words, from both of you.]
 
 ## What's next
 

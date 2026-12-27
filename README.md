@@ -106,9 +106,13 @@ headers other sites need, on Netlify and Cloudflare Pages.
 | `vendor/agentify/` | Unchanged runtime and scripts from [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (Apache-2.0) |
 | `docs/` | Spec notes, conformance results, demo script and write-up |
 
+## Team
+
+Nahid Ibn Zaman and SM Kaif.
+
 ## AI tools used
 
-Claude Code wrote most of the code, tests and documentation, directed by me. See `BUILD_LOG.md`.
+Claude Code wrote most of the code, tests and documentation, directed by the team. See `BUILD_LOG.md`.
 The page design followed the [unslop](https://github.com/heydamir/unslop) guide by Damir Sokolovsky (CC BY 4.0).
 
 ## License
