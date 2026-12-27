@@ -108,7 +108,7 @@ headers other sites need, on Netlify and Cloudflare Pages.
 
 ## Team
 
-Nahid Ibn Zaman, SM Kaif, Mahmuda and Ifti.
+Nahid Ibn Zaman, SM Kaif, Mahmuda Khanum and Farhan Ishraq Ifti.
 
 ## AI tools used
 

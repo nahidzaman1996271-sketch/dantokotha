@@ -34,7 +34,7 @@ Adding a language means translating one short list, and a test tells you if you 
 
 Claude Code wrote most of the code, tests and documentation under our direction.
 
-**Team:** Nahid Ibn Zaman: [what you did]. SM Kaif: [what Kaif did]. Mahmuda [full name]: [what Mahmuda did]. Ifti [full name]: [what Ifti did].
+**Team:** Nahid Ibn Zaman: [what you did]. SM Kaif: [what Kaif did]. Mahmuda Khanum: [what Mahmuda did]. Farhan Ishraq Ifti: [what Ifti did].
 
 ## Challenges
 
