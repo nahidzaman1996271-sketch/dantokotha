@@ -29,7 +29,7 @@ The two host names matter. The browser treats them as two different sites, as th
 
 The chat uses a small relay (`relay/ai-relay.js`) that adds the site's AI key on the server, so the key never
 reaches a visitor. To run it locally, copy `.env.example` to `.env` and add a Gemini key. On Netlify, set
-`GEMINI_API_KEY` in the clinic project. The relay fixes the model and the reply length, answers only these two
+`CLINIC_GEMINI_KEY` in the clinic project. The relay fixes the model and the reply length, answers only these two
 sites and limits each visitor to 40 requests a minute. Without it, visitors can still add their own key.
 
 To use the chat, open **AI model settings** under it and add your own key. The key stays in your

@@ -11,7 +11,7 @@ for (const [site, port, host] of [["clinic", "8080", "127.0.0.1"], ["directory",
 }
 
 // The relay that adds the site's AI key. On Netlify it runs as an edge function on the clinic's address.
-const relay = new AiRelay({ key: process.env.GEMINI_API_KEY, origins: ["http://127.0.0.1:8080", "http://localhost:8081"] });
+const relay = new AiRelay({ key: process.env.CLINIC_GEMINI_KEY, origins: ["http://127.0.0.1:8080", "http://localhost:8081"] });
 http.createServer(async (req, res) => {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);

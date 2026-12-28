@@ -31,6 +31,10 @@ On 28 December 2026 the checker, at commit `a5efcf5`, was run again on the publi
 
 The real model request was skipped again, because no key was set.
 
+Later that day the sites changed: visitors now use the site's own key through a relay. **Run the checker again once
+`CLINIC_GEMINI_KEY` is set in Netlify.** Until then the directory passes, but the clinic's result is FAIL, because
+its relay cannot answer the checker's one real request. Nothing else failed.
+
 ## Run it again
 
 From the agentic-web repository, with both sites running:
