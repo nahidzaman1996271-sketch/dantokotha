@@ -7,19 +7,18 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [ ] Nahid, Kaif, Mahmuda and Ifti each join the challenge on Devpost and accept its rules. Each must be a legal adult.
 - [ ] Choose who submits for the team, and add the other three to the Devpost project.
 - [ ] Everyone does a real part of the work, and the write-up says what it was.
-- [ ] Get a key from an AI provider. Paste it only into the site's settings panel.
-- [ ] Try the chat with the real model, in both languages. Use the questions in `DEMO_SCRIPT.md`.
+- [x] Get a key from an AI provider. Paste it only into the site's settings panel.
+- [ ] Try a full chat in English with the real model. Bangla is done.
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
 - [ ] Create the hosting account, if you don't have one.
 - [ ] Say yes to making the GitHub repository public and putting the two sites online.
-- [ ] One team member records the voice for the video. No AI or cloned voice (lines in `D:\hyperframes\dantokotha-video\VOICEOVER.md`).
+- [x] One team member records the voice for the video. No AI or cloned voice.
 - [ ] Upload the finished video to YouTube as **public**.
 
 ## After the sites are online
 
 - [ ] Run the official checker on both public addresses and update `CONFORMANCE.md`.
 - [ ] Open both sites in a private window and on a phone.
-- [ ] Record the film's chat again with the real model, so it no longer says "Draft".
 - [ ] Fill in the brackets in `DEVPOST_WRITEUP.md`.
 - [ ] Take the screenshots.
 - [ ] Check every link while signed out, then submit.

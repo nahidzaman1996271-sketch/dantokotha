@@ -11,3 +11,5 @@
 - **2026-12-28, team:** SM Kaif joined. The work up to here was done by Nahid with Claude Code.
 - **2026-12-28, team:** Mahmuda Khanum and Farhan Ishraq Ifti joined. No work from them yet.
 - **2026-12-28, first real model:** Tested with Gemini 3.5 Flash-Lite. It once claimed a booking that did not happen and once dropped a digit from a Bangla phone number. Added `clinic/turn-record.js`: a line from the clinic's own records under booking replies, and the visitor's typed number wins over a miscopied one. The page now switches to Bangla itself, so the agents have seven page actions. 54 tests pass. Code by Claude Code.
+- **2026-12-28, more real-model fixes:** Booking results now say BOOKED, CANCELLED or NOTHING CHANGED, because the model once read a success as a refusal. A date with the wrong year is corrected when only one year fits the booking window. 55 tests pass. Code by Claude Code.
+- **2026-12-28, demo film:** Narrated by Nahid. The chat shows real Gemini 3.5 Flash-Lite replies, saved from one live run and played back for the recording. Edited with Claude Code and HyperFrames.

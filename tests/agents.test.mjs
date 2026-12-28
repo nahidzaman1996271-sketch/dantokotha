@@ -174,3 +174,17 @@ test("another site's action with the same name never gets the clinic's dialog", 
   const item = { action: "book_appointment", origin: "https://other.example", arguments: {} };
   assert.equal(await AssistantMount.review([item], page, null, async () => "runtime dialog", BASE), "runtime dialog");
 });
+
+test("a date with the wrong year is read as the one in the booking window", async () => {
+  const { page, run, asked } = setUp();
+  const args = bookArgs(page);
+  const llm = await run([{ tool: "website_book_appointment", arguments: { ...args, date: args.date.replace(/^\d{4}/, "2025") } }, { text: "ok" }], SCHEDULER);
+  assert.equal(asked.length, 1);
+  assert.equal(page.booked.date, args.date);
+  assert.match(toolText(llm), /"outcome":"BOOKED"/);
+  const book = page.appointments;
+  assert.equal(book.fixYear("2026-01-05"), "2027-01-05");
+  assert.equal(book.fixYear("2025-06-01"), "2025-06-01");
+  assert.equal(book.fixYear("tomorrow"), "tomorrow");
+  assert.equal(book.fixYear(null), null);
+});

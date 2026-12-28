@@ -40,6 +40,18 @@ export class AppointmentBook {
     try { this.storage?.setItem(STORE_KEY, JSON.stringify(bookings)); } catch { /* As above. */ }
   }
 
+  /**
+   * An AI model can write last year by habit. If only the year puts a date outside the booking
+   * window, use the year that fits. The visitor still confirms the full date.
+   */
+  fixYear(date) {
+    if (!isDate(date)) return date;
+    const { first, last } = this.bookingWindow();
+    if (date >= first && date <= last) return date;
+    const fits = [first, last].map((d) => d.slice(0, 4) + date.slice(4)).find((d) => isDate(d) && d >= first && d <= last);
+    return fits ?? date;
+  }
+
   bookingWindow() {
     const today = clinicNow(this.now()).date;
     return { first: today, last: addDays(today, CLINIC.bookingDays - 1) };

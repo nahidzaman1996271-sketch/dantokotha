@@ -63,7 +63,7 @@ export class ClinicFacts {
   }
 
   freeTimes({ treatment, date = null, doctor = null }) {
-    const result = this.appointments.findSlots({ treatmentId: treatment, date, doctorId: doctor });
+    const result = this.appointments.findSlots({ treatmentId: treatment, date: this.appointments.fixYear(date), doctorId: doctor });
     if (!result.ok) return this.refusal(result);
     return {
       ok: true,

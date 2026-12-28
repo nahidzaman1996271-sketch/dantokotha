@@ -19,7 +19,7 @@ export class SiteActions {
   /** Turn the agents' argument names into the appointment book's. */
   static toRequest(args, page = null) {
     return {
-      treatmentId: args.treatment, doctorId: args.doctor, date: args.date ?? null, time: args.time ?? null,
+      treatmentId: args.treatment, doctorId: args.doctor, date: page?.appointments.fixYear(args.date) ?? args.date ?? null, time: args.time ?? null,
       name: args.patient_name, phone: page?.visitorMobile?.(args.mobile) ?? args.mobile, code: args.code,
     };
   }
@@ -32,7 +32,11 @@ export class SiteActions {
       name, effect, description, execute,
       inputSchema: { type: "object", properties, required, additionalProperties: false },
     });
-    const changed = (kind, result) => { if (result.ok) page.onAgentChange?.(kind, result.booking); return result; };
+    // The outcome is spelled out, because a small model can misread ok: true as a refusal.
+    const changed = (kind, result) => {
+      if (result.ok) page.onAgentChange?.(kind, result.booking);
+      return { outcome: result.ok ? { book: "BOOKED", cancel: "CANCELLED" }[kind] : "NOTHING CHANGED", ...answer(result) };
+    };
     const answer = (result) => (result.ok ? { ok: true, appointment: facts.appointment(result.booking) } : facts.refusal(result));
 
     for (const read of facts.reads()) actions.register(read);
@@ -40,7 +44,7 @@ export class SiteActions {
       "Show a treatment's free times on the page. With doctor, date and time together, also put that time in the page's booking form, where the visitor types their own name and number. Books nothing.",
       { treatment, doctor, date, time }, ["treatment"],
       async (args) => {
-        const { treatmentId, doctorId, date: day, time: at } = toRequest(args);
+        const { treatmentId, doctorId, date: day, time: at } = toRequest(args, page);
         if (at && !(doctorId && day)) return { ok: false, reason: "Give the doctor and the date together with a time.", field: "time" };
         const result = page.showTimes({ treatmentId, doctorId, date: day, time: at });
         return result.ok ? { ok: true, shown: at ? "The time is in the booking form. It is not booked yet." : "The free times are on the page." } : facts.refusal(result);
@@ -50,10 +54,10 @@ export class SiteActions {
       async (args) => answer(page.explained(page.appointments.lookUp(toRequest(args, page)))));
     add("book_appointment", "irreversible", "Book a free time for a patient. The page asks the visitor to confirm first.",
       { treatment, doctor, date, time, ...DETAILS }, ["treatment", "doctor", "date", "time", "patient_name", "mobile"],
-      async (args) => answer(changed("book", page.book(toRequest(args, page)))));
+      async (args) => changed("book", page.book(toRequest(args, page))));
     add("cancel_appointment", "irreversible", "Cancel one appointment by its code and mobile number. The page asks the visitor to confirm first.",
       { code: CODE, mobile: DETAILS.mobile }, ["code", "mobile"],
-      async (args) => answer(changed("cancel", page.cancel(toRequest(args, page)))));
+      async (args) => changed("cancel", page.cancel(toRequest(args, page))));
   }
 }
 

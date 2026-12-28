@@ -16,9 +16,16 @@ The film is made in `D:\hyperframes\dantokotha-video`. It runs about 1 minute 40
 | 7 | The same card in English and Bangla, and the line of code | Other sites can reuse it |
 | 8 | The name again | |
 
+## What is real
+
+- Nahid's own voice, cleaned and levelled. No AI or cloned voice.
+- The pages, cards, dialogs and booking are recordings of the running sites.
+- The AI replies came from Gemini 3.5 Flash-Lite in one live run on 28 December 2026. They were saved and played back for the
+  recording, with the waits shortened and the booking code swapped for the one made during the recording.
+- The message moving between two windows in part 6 is an illustration.
+
 ## What is left
 
-1. **Your voice.** The exact lines are in `VOICEOVER.md` in the film's folder.
-2. **A real model.** The current cut says "Draft" on screen because its AI replies are scripted. Don't submit it. Set your key in the
-   terminal as `OTARI_API_KEY`, then run `node record.mjs chat --real` and `node build.mjs`. The label goes away by itself.
-3. **The public address.** Record again after the sites are online, so the film shows the real addresses.
+1. Someone watches it with sound before it is uploaded.
+2. The film shows the local addresses. Recording it again on the public ones is optional: set `CLINIC_URL` and `DIRECTORY_URL`,
+   then run `record.mjs` and `build.mjs`.
