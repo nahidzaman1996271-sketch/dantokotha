@@ -43,7 +43,7 @@ Claude Code wrote most of the code, tests and documentation under our direction.
 
 ## What we're proud of
 
-- Both sites pass the official Stage 1 checker. [Confirm again on the public addresses.]
+- Both public sites pass the official Stage 1 checker.
 - Nothing from the other site loads until the visitor agrees.
 
 ## What we learned
@@ -60,8 +60,8 @@ JavaScript, HTML, CSS, HOCON, Node.js, neuro-san agent network format, agentic-w
 
 ## Links
 
-- Clinic: [public address]
-- Directory: [public address]
+- Clinic: https://dantokotha-dental.netlify.app
+- Directory: https://dhaka-dental-directory.netlify.app
 - Code: https://github.com/nahidzaman1996271-sketch/dantokotha
 - Video: [YouTube address]
 

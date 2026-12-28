@@ -10,15 +10,15 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [x] Get a key from an AI provider. Paste it only into the site's settings panel.
 - [ ] Add your key on the directory site and ask it for a free time at Dantokotha Dental. Everything else is tried in both languages.
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
-- [ ] Create the hosting account, if you don't have one.
+- [x] Create the hosting account, if you don't have one.
 - [x] The code is public: https://github.com/nahidzaman1996271-sketch/dantokotha
-- [ ] Say yes to putting the two sites online.
+- [x] The two sites are online: https://dantokotha-dental.netlify.app and https://dhaka-dental-directory.netlify.app
 - [x] One team member records the voice for the video. No AI or cloned voice.
 - [ ] Upload the finished video to YouTube as **public**.
 
 ## After the sites are online
 
-- [ ] Run the official checker on both public addresses and update `CONFORMANCE.md`.
+- [x] Run the official checker on both public addresses and update `CONFORMANCE.md`.
 - [ ] Open both sites in a private window and on a phone.
 - [ ] Fill in the brackets in `DEVPOST_WRITEUP.md`.
 - [ ] Take the screenshots.

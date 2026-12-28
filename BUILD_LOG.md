@@ -15,3 +15,4 @@
 - **2026-12-28, demo film:** Narrated by Nahid. The chat shows real Gemini 3.5 Flash-Lite replies, saved from one live run and played back for the recording. Edited with Claude Code and HyperFrames.
 - **2026-12-28, English and partner fixes:** English questions sometimes got Bangla answers, so the language rule was rewritten. The directory's agent no longer filters its own page, because that made the clinic ask to open another window. Code by Claude Code.
 - **2026-12-28, published:** The code is public on GitHub under Apache-2.0.
+- **2026-12-28, online:** Both sites are on Netlify and pass the official checker on their public addresses.

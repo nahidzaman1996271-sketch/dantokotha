@@ -8,7 +8,7 @@ commit `a5efcf5`, in Chrome 159. Both sites were served locally.
 | Clinic | **PASS** |
 | Directory | **PASS** |
 
-Three things these runs did not show:
+Two things these runs did not show:
 
 - **The checker did not use a real model.** It needs a provider key for that step, and none was set.
 - **We tried a real model by hand** on 28 December 2026: `models/gemini-3.5-flash-lite`, both sites running locally.
@@ -19,7 +19,17 @@ Three things these runs did not show:
   The directory calling the clinic has not been tried with a real model.
 - **The checker saw no booking question.** It called the booking action with made-up values, and the
   clinic refused them before asking. The browser run below covers this.
-- **The sites were local.** Run it again on the public addresses.
+
+## The public sites
+
+On 28 December 2026 the checker, at commit `a5efcf5`, was run again on the public addresses without `--local-site`.
+
+| Site | Result |
+| --- | --- |
+| https://dantokotha-dental.netlify.app | **PASS** |
+| https://dhaka-dental-directory.netlify.app | **PASS** |
+
+The real model request was skipped again, because no key was set.
 
 ## Run it again
 
