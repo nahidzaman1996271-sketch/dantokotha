@@ -18,8 +18,8 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 
 ## After the sites are online
 
-- [ ] Add `CLINIC_GEMINI_KEY` to the clinic project in Netlify.
-- [ ] Run the official checker again on both public addresses after the key is set, and update `CONFORMANCE.md`.
+- [x] Add `CLINIC_GEMINI_KEY` to the clinic project in Netlify.
+- [x] Run the official checker again on both public addresses after the key is set, and update `CONFORMANCE.md`.
 - [ ] Open both sites in a private window and on a phone.
 - [ ] Fill in the brackets in `DEVPOST_WRITEUP.md`.
 - [ ] Take the screenshots.

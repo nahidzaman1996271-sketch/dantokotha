@@ -16,7 +16,6 @@ Two things these runs did not show:
   once said "booked" when nothing was, once said "not booked" when it was, once miscopied a phone number and
   once wrote the wrong year. The page now prints its own record under such replies, uses the number the visitor
   typed, corrects the year when only one fits, and gives the agents the outcome in plain words. English and Bangla both work.
-  The directory calling the clinic has not been tried with a real model.
 - **The checker saw no booking question.** It called the booking action with made-up values, and the
   clinic refused them before asking. The browser run below covers this.
 
@@ -31,9 +30,17 @@ On 28 December 2026 the checker, at commit `a5efcf5`, was run again on the publi
 
 The real model request was skipped again, because no key was set.
 
-Later that day the sites changed: visitors now use the site's own key through a relay. **Run the checker again once
-`CLINIC_GEMINI_KEY` is set in Netlify.** Until then the directory passes, but the clinic's result is FAIL, because
-its relay cannot answer the checker's one real request. Nothing else failed.
+Later that day the sites changed: visitors now use the site's own key through a relay. The checker was run again.
+
+| Site | Result | Real model request |
+| --- | --- | --- |
+| https://dantokotha-dental.netlify.app | **PASS** | Answered by the site's relay |
+| https://dhaka-dental-directory.netlify.app | **PASS**, one warning | Not made |
+
+The warning: the directory uses the relay on the clinic's address, which the checker does not recognise as a model
+address, so it did not send its own request there. We tried that path by hand on the public sites, with real answers:
+a free time in Bangla on the clinic, the directory asking the clinic, and the clinic asking the directory. Both
+partner calls asked first.
 
 ## Run it again
 
