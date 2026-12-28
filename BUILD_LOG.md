@@ -14,3 +14,4 @@
 - **2026-12-28, more real-model fixes:** Booking results now say BOOKED, CANCELLED or NOTHING CHANGED, because the model once read a success as a refusal. A date with the wrong year is corrected when only one year fits the booking window. 55 tests pass. Code by Claude Code.
 - **2026-12-28, demo film:** Narrated by Nahid. The chat shows real Gemini 3.5 Flash-Lite replies, saved from one live run and played back for the recording. Edited with Claude Code and HyperFrames.
 - **2026-12-28, English and partner fixes:** English questions sometimes got Bangla answers, so the language rule was rewritten. The directory's agent no longer filters its own page, because that made the clinic ask to open another window. Code by Claude Code.
+- **2026-12-28, published:** The code is public on GitHub under Apache-2.0.

@@ -11,7 +11,8 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [ ] Add your key on the directory site and ask it for a free time at Dantokotha Dental. Everything else is tried in both languages.
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
 - [ ] Create the hosting account, if you don't have one.
-- [ ] Say yes to making the GitHub repository public and putting the two sites online.
+- [x] The code is public: https://github.com/nahidzaman1996271-sketch/dantokotha
+- [ ] Say yes to putting the two sites online.
 - [x] One team member records the voice for the video. No AI or cloned voice.
 - [ ] Upload the finished video to YouTube as **public**.
 

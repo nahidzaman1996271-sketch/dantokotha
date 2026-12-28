@@ -62,7 +62,7 @@ JavaScript, HTML, CSS, HOCON, Node.js, neuro-san agent network format, agentic-w
 
 - Clinic: [public address]
 - Directory: [public address]
-- Code: [GitHub address]
+- Code: https://github.com/nahidzaman1996271-sketch/dantokotha
 - Video: [YouTube address]
 
 ## If you used Mozilla Otari
