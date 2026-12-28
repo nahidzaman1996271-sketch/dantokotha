@@ -2,6 +2,7 @@
 // template (Apache-2.0, cognizant-ai-labs/agentic-web).
 import { App } from "./js/app.js";
 import { SiteActions } from "./site-actions.js";
+import { TurnRecord } from "./turn-record.js";
 import { ConsentPack } from "./consent-pack/consent-pack.js";
 
 export class AssistantMount {
@@ -23,6 +24,7 @@ export class AssistantMount {
         language: () => page.text.language,
         chat: () => document.querySelector("#ns-msgs"),
       }).install(engine);
+      new TurnRecord(page, AssistantMount.writeRecord).listen(engine.trace);
       const runtimeReview = engine.onActionConfirm;
       engine.onActionConfirm = (items) => AssistantMount.review(items, page, AssistantMount.pack, runtimeReview, location.origin);
       const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
@@ -33,6 +35,22 @@ export class AssistantMount {
     // The page redraws when its language changes. Keep the assistant's own lines in step.
     page.onRender = () => AssistantMount.describe(page);
     AssistantMount.describe(page);
+  }
+
+  /** Add the clinic's own lines under the reply, once the runtime has drawn it. */
+  static writeRecord(lines) {
+    if (document.querySelector(".ns-inputbar")?.dataset.turnActive === "true") {
+      setTimeout(() => AssistantMount.writeRecord(lines), 100);
+      return;
+    }
+    const chat = document.querySelector("#ns-msgs");
+    for (const line of lines) {
+      const note = document.createElement("p");
+      note.className = "clinic-record";
+      note.textContent = line;
+      chat.append(note);
+    }
+    chat.scrollTop = chat.scrollHeight;
   }
 
   static describe(page) {
@@ -58,7 +76,7 @@ export class AssistantMount {
   static dialog(item, page) {
     const { text } = page;
     const cancelling = item.action === "cancel_appointment";
-    const request = SiteActions.toRequest(item.arguments);
+    const request = SiteActions.toRequest(item.arguments, page);
     const checked = cancelling ? page.checkCancel(request) : page.checkBooking(request);
     if (!checked.ok) return { refusal: checked.reason };
     const { booking } = checked;
@@ -78,7 +96,7 @@ export class AssistantMount {
       confirm: text.get(cancelling ? "cancelYes" : "bookButton"),
       decline: text.get(cancelling ? "cancelNo" : "bookAskNo"),
       details,
-      exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify(item.arguments, null, 2)}`,
+      exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify({ ...item.arguments, mobile: request.phone }, null, 2)}`,
     };
   }
 }

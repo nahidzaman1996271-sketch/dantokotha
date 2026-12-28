@@ -23,6 +23,10 @@ To use the chat, open **AI model settings** under it and add your own key. The k
 browser and goes only to the AI provider you pick. On `127.0.0.1` and `localhost` the runtime also keeps it in a
 cookie, so when you finish, select **Delete setup** under **Advanced settings** and close the tab.
 
+If you use a free Google AI Studio key, open Advanced settings and set the model to
+`models/gemini-3.5-flash-lite`. The default Gemini model was too busy to answer when we tested it on
+28 December 2026.
+
 Your messages, and the clinic data the agents read, go to that provider. If you book in the chat,
 that includes the patient's name and number. To avoid that, ask the assistant to put a time on the
 page and fill in the form yourself.

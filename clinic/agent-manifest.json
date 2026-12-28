@@ -78,7 +78,6 @@
       "find_free_times",
       "get_treatment_guide",
       "show_times_on_page",
-      "set_page_language",
       "look_up_appointment",
       "book_appointment",
       "cancel_appointment"

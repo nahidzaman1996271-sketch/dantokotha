@@ -119,3 +119,4 @@ footer { margin-top: 72px; padding: 20px 0 40px; border-top: 1px solid var(--rul
   .treatments article > div:first-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.clinic-record { margin: 0; padding: 8px 12px; border-left: 3px solid var(--ink); font-weight: 600; }

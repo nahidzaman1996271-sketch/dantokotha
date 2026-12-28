@@ -4,7 +4,7 @@ import { ClinicPage } from "./js/clinic-page.js";
 
 const DETAILS = {
   patient_name: { type: "string", minLength: 2, maxLength: 60, description: "The patient's name as the visitor wrote it." },
-  mobile: { type: "string", minLength: 11, maxLength: 24, description: "The patient's Bangladeshi mobile number. Bangla or English digits." },
+  mobile: { type: "string", minLength: 8, maxLength: 24, description: "The patient's Bangladeshi mobile number. Bangla or English digits." },
 };
 const CODE = { type: "string", minLength: 8, maxLength: 12, description: "The appointment code, such as DK-7KQ2M." };
 
@@ -17,10 +17,10 @@ export class SiteActions {
   static CONFIRMED = ["book_appointment", "cancel_appointment"];
 
   /** Turn the agents' argument names into the appointment book's. */
-  static toRequest(args) {
+  static toRequest(args, page = null) {
     return {
       treatmentId: args.treatment, doctorId: args.doctor, date: args.date ?? null, time: args.time ?? null,
-      name: args.patient_name, phone: args.mobile, code: args.code,
+      name: args.patient_name, phone: page?.visitorMobile?.(args.mobile) ?? args.mobile, code: args.code,
     };
   }
 
@@ -32,6 +32,7 @@ export class SiteActions {
       name, effect, description, execute,
       inputSchema: { type: "object", properties, required, additionalProperties: false },
     });
+    const changed = (kind, result) => { if (result.ok) page.onAgentChange?.(kind, result.booking); return result; };
     const answer = (result) => (result.ok ? { ok: true, appointment: facts.appointment(result.booking) } : facts.refusal(result));
 
     for (const read of facts.reads()) actions.register(read);
@@ -44,18 +45,15 @@ export class SiteActions {
         const result = page.showTimes({ treatmentId, doctorId, date: day, time: at });
         return result.ok ? { ok: true, shown: at ? "The time is in the booking form. It is not booked yet." : "The free times are on the page." } : facts.refusal(result);
       });
-    add("set_page_language", "write", "Switch the page and its confirmation questions to Bangla (bn) or English (en).",
-      { language: { type: "string", enum: ["bn", "en"], description: "bn or en." } }, ["language"],
-      async ({ language }) => { page.setLanguage(language); return { ok: true, language }; });
     add("look_up_appointment", "read", "Read one appointment by its code and mobile number. Changes nothing.",
       { code: CODE, mobile: DETAILS.mobile }, ["code", "mobile"],
-      async (args) => answer(page.explained(page.appointments.lookUp(toRequest(args)))));
+      async (args) => answer(page.explained(page.appointments.lookUp(toRequest(args, page)))));
     add("book_appointment", "irreversible", "Book a free time for a patient. The page asks the visitor to confirm first.",
       { treatment, doctor, date, time, ...DETAILS }, ["treatment", "doctor", "date", "time", "patient_name", "mobile"],
-      async (args) => answer(page.book(toRequest(args))));
+      async (args) => answer(changed("book", page.book(toRequest(args, page)))));
     add("cancel_appointment", "irreversible", "Cancel one appointment by its code and mobile number. The page asks the visitor to confirm first.",
       { code: CODE, mobile: DETAILS.mobile }, ["code", "mobile"],
-      async (args) => answer(page.cancel(toRequest(args))));
+      async (args) => answer(changed("cancel", page.cancel(toRequest(args, page)))));
   }
 }
 
