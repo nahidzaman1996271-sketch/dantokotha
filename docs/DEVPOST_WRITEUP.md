@@ -38,6 +38,14 @@ Claude Code wrote most of the code, tests and documentation under our direction.
 
 **Team:** Nahid Ibn Zaman: [what you did]. SM Kaif: [what Kaif did]. Mahmuda Khanum: [what Mahmuda did]. Farhan Ishraq Ifti: [what Ifti did].
 
+## How it follows the open agentic web specification
+
+- **Public files:** each site publishes `agent-manifest.json`, its agent network as resolved JSON, and `links.json`, all readable from other sites.
+- **Runs in the browser:** the reference runtime loads the network and runs the agents on the page. Agents act through the site actions the manifest declares.
+- **Choice of model:** the manifest names a default AI service that we pay for, and visitors can use their own key instead.
+- **Site to site:** each site names the other as its only allowed partner. A partner is contacted only after the visitor agrees, and it gets only the message shown.
+- **Final actions:** booking and cancelling are marked irreversible, so the page asks first.
+
 ## Challenges
 
 - Bangla is not only a translation. Times are said with the part of the day first, phone numbers can be typed in Bangla digits, and the taka sign is hard to read in common fonts.
