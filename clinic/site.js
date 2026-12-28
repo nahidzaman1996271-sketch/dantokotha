@@ -56,6 +56,9 @@ export class AssistantMount {
   static describe(page) {
     document.querySelector("#assistant-status").textContent = page.text.get(AssistantMount.state);
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    // The runtime names the model in the network file here. The relay always uses Gemini.
+    const inUse = document.querySelector("#ns-in-use");
+    if (inUse && AssistantMount.engine?.publisherFundedLLM) inUse.textContent = page.text.get("aiInUse");
     if (first && AssistantMount.state === "askConnected") first.textContent = page.text.get("askGreeting");
   }
 

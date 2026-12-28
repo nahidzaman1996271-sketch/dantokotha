@@ -4,6 +4,11 @@
   --ns-border: var(--rule); --ns-panelbg: var(--paper); --ns-msgbg: var(--shade); --ns-muted: var(--second);
 }
 #assistant-status { margin: 12px 0; font-weight: 600; }
+#agent-app { border: 2px solid var(--ink); border-radius: var(--radius, 4px); padding: 16px; background: var(--shade); }
+/* A question for the visitor stops the chat, so it should arrive like one. */
+#agent-app .consent-card { border: 3px solid var(--ink); animation: ask .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+.consent-dialog[open] { animation: ask .35s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes ask { from { transform: translateY(20px) scale(.97); opacity: 0; } }
 .assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 16px; margin-top: 12px; }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 32rem; }
 #agent-app .ns-chat { background: var(--ns-bg); }

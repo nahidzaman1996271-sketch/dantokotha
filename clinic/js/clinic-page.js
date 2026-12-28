@@ -1,6 +1,8 @@
 import { CLINIC } from "./clinic-data.js";
 import { addDays } from "./clinic-clock.js";
+import { Motion } from "./motion.js";
 import { Text } from "./text.js";
+import { ToothFigure } from "./tooth-figure.js";
 
 const LANGUAGE_KEY = "dantokotha.language";
 
@@ -29,6 +31,7 @@ export class ClinicPage {
   }
 
   start() {
+    this.byId("tooth").innerHTML = ToothFigure.svg();
     this.on("language", "click", () => this.setLanguage(this.text.language === "en" ? "bn" : "en"));
     this.on("day", "change", (event) => this.findSlots({ ...this.search, date: event.target.value || null }));
     this.on("book-form", "submit", (event) => { event.preventDefault(); this.submitBooking(); });
@@ -39,6 +42,7 @@ export class ClinicPage {
       if (!result.ok) this.byId(`manage-${result.field}`).focus();
     });
     this.render();
+    for (const id of ["flow", "treatment-list", "doctor-rows"]) Motion.playWhenSeen(this.byId(id));
   }
 
   // --- Operations ---------------------------------------------------------------
@@ -157,6 +161,10 @@ export class ClinicPage {
   }
 
   renderConcerns() {
+    const chosen = this.appointments.treatment(this.search.treatmentId);
+    this.byId("tooth").dataset.figure = chosen.id;
+    this.byId("tooth-name").textContent = this.text.of(chosen.name);
+    this.byId("tooth-about").textContent = this.text.of(chosen.about);
     this.redraw("concerns", this.info.treatments.map((treatment) => {
       const button = this.button(this.text.of(treatment.concern), () => this.findSlots({ treatmentId: treatment.id, date: this.search.date }));
       button.dataset.key = treatment.id;
@@ -189,6 +197,10 @@ export class ClinicPage {
       days.get(slot.date).lastChild.append(this.slotButton(slot));
     }
     this.redraw("slots", [...days.values()]);
+    // Deal the times out only when they changed, not when the page redraws for another reason.
+    const shown = JSON.stringify(this.search);
+    if (this.dealt !== shown) Motion.play(this.byId("slots"));
+    this.dealt = shown;
   }
 
   slotButton(slot) {
@@ -209,6 +221,9 @@ export class ClinicPage {
     this.byId("book-form").hidden = Boolean(this.booked);
     this.byId("booked").hidden = !this.booked;
     this.byId("slip").replaceChildren(...(shown ? this.slip(shown) : []));
+    const printed = shown ? JSON.stringify(shown) : null;
+    if (printed && this.printed !== printed) Motion.play(this.byId("slip"));
+    this.printed = printed;
     this.renderErrors("book", ["name", "phone"]);
     const error = this.errors.book;
     this.byId("book-form-error").textContent = error && !["name", "phone"].includes(error.field) ? this.explain(error).reason : "";
@@ -242,11 +257,14 @@ export class ClinicPage {
     const { text } = this;
     this.redraw("treatment-list", this.info.treatments.map((treatment) => {
       const row = this.el("article");
+      const icon = this.el("div", null, "tooth-icon");
+      icon.dataset.figure = treatment.id;
+      icon.innerHTML = ToothFigure.svg();
       const about = this.el("div");
       about.append(this.el("h3", text.of(treatment.name)), this.el("p", text.of(treatment.about)));
       const cost = this.el("div", null, "cost");
       const visits = treatment.visits === 1 ? text.get("oneVisit") : text.get("manyVisits", { n: text.digits(treatment.visits) });
-      cost.append(this.el("strong", this.priceRange(treatment)), this.el("span", visits));
+      cost.append(this.el("strong", this.priceRange(treatment)), this.priceBar(treatment), this.el("span", visits));
       const button = this.button(text.get("seeTimes"), () => {
         this.findSlots({ treatmentId: treatment.id, date: null });
         this.byId("main").scrollIntoView();
@@ -255,9 +273,21 @@ export class ClinicPage {
       button.className = "plain";
       button.dataset.key = `see ${treatment.id}`;
       button.setAttribute("aria-label", `${text.get("seeTimes")}: ${text.of(treatment.name)}`);
-      row.append(about, cost, button);
+      row.append(icon, about, cost, button);
       return row;
     }));
+  }
+
+  /** Where this price sits between nothing and the dearest treatment. */
+  priceBar({ priceMin, priceMax }) {
+    const dearest = Math.max(...this.info.treatments.map((t) => t.priceMax));
+    const bar = this.el("span", null, "price-bar");
+    bar.setAttribute("aria-hidden", "true");
+    const fill = this.el("i");
+    fill.style.left = `${(priceMin / dearest) * 100}%`;
+    fill.style.width = `${((priceMax - priceMin) / dearest) * 100}%`;
+    bar.append(fill);
+    return bar;
   }
 
   renderDoctors() {
@@ -269,8 +299,16 @@ export class ClinicPage {
       const name = this.el("th");
       name.scope = "row";
       name.append(this.el("strong", text.of(doctor.name)), this.el("span", text.of(doctor.role)));
-      const days = week.filter((day) => doctor.days.includes(day)).map((day) => text.weekday(day)).join(", ");
-      row.append(name, this.el("td", days), this.el("td", `${text.time(doctor.from)} – ${text.time(doctor.to)}`), this.el("td", text.money(doctor.fee)));
+      const days = this.el("td");
+      const strip = this.el("ul", null, "week");
+      strip.append(...week.map((day) => {
+        const works = doctor.days.includes(day);
+        const cell = this.el("li", text.weekday(day), works ? "on" : "");
+        if (!works) cell.append(this.el("span", ` ${text.get("weekOff")}`, "visually-hidden"));
+        return cell;
+      }));
+      days.append(strip);
+      row.append(name, days, this.el("td", `${text.time(doctor.from)} – ${text.time(doctor.to)}`), this.el("td", text.money(doctor.fee)));
       return row;
     }));
   }

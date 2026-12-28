@@ -11,7 +11,8 @@ Both sites are made-up demos. Doctors, clinics, prices and bookings are sample d
 - Clinic: https://dantokotha-dental.netlify.app
 - Directory: https://dhaka-dental-directory.netlify.app
 
-The chat needs your own AI key. The rest works without one.
+The chat needs no key: the clinic's site pays for a small free allowance. You can add your own key instead.
+Visitors in the EEA, Switzerland and the UK need their own key, because Google's free tier does not cover them.
 
 ## Run it
 
@@ -25,6 +26,11 @@ npm start
 - Directory: http://localhost:8081/
 
 The two host names matter. The browser treats them as two different sites, as they would be online.
+
+The chat uses a small relay (`relay/ai-relay.js`) that adds the site's AI key on the server, so the key never
+reaches a visitor. To run it locally, copy `.env.example` to `.env` and add a Gemini key. On Netlify, set
+`GEMINI_API_KEY` in the clinic project. The relay fixes the model and the reply length, answers only these two
+sites and limits each visitor to 40 requests a minute. Without it, visitors can still add their own key.
 
 To use the chat, open **AI model settings** under it and add your own key. The key stays in your
 browser and goes only to the AI provider you pick. On `127.0.0.1` and `localhost` the runtime also keeps it in a

@@ -4,7 +4,7 @@
 //   node tools/build.mjs --check              only check that the built files are current
 //   node tools/build.mjs --clinic https://a.example --directory https://b.example
 //                                             write dist/clinic and dist/directory for those addresses
-import { cp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +15,8 @@ const SITES = {
   clinic: { origin: "http://127.0.0.1:8080", network: "dantokotha_front_desk" },
   directory: { origin: "http://localhost:8081", network: "dhaka_dental_directory" },
 };
+/** The local address of the AI relay. Once hosted, it runs on the clinic's address. */
+const RELAY = "http://127.0.0.1:8082";
 const TEXT_FILE = /\.(html|js|json|hocon)$/;
 
 export class SiteBuild {
@@ -38,11 +40,18 @@ export class SiteBuild {
     const dist = path.join(ROOT, "dist");
     await rm(dist, { recursive: true, force: true });
     for (const [site, { network }] of Object.entries(SITES)) {
-      const folder = path.join(dist, site);
+      const folder = path.join(dist, site, "public");
       await cp(path.join(ROOT, site), folder, { recursive: true });
       await SiteBuild.setOrigins(folder, origins);
       SiteBuild.network(folder, network, false);
+      await writeFile(path.join(dist, site, "netlify.toml"), '[build]\n  publish = "public"\n');
     }
+    // Only the clinic runs the relay, so the AI key is set in one place.
+    const edge = path.join(dist, "clinic/netlify/edge-functions");
+    await mkdir(path.join(edge, "lib"), { recursive: true });
+    await cp(path.join(ROOT, "relay/netlify-edge.js"), path.join(edge, "ai.js"));
+    await cp(path.join(ROOT, "relay/ai-relay.js"), path.join(edge, "lib/ai-relay.js"));
+    await SiteBuild.setOrigins(edge, origins);
   }
 
   static async setOrigins(folder, origins) {
@@ -50,7 +59,7 @@ export class SiteBuild {
       const file = path.join(entry.parentPath, entry.name);
       if (!entry.isFile() || !TEXT_FILE.test(entry.name) || file.includes(`${path.sep}runtime${path.sep}`)) continue;
       const before = await readFile(file, "utf8");
-      let after = before;
+      let after = before.replaceAll(RELAY, origins.clinic);
       for (const [site, { origin }] of Object.entries(SITES)) after = after.replaceAll(origin, origins[site]);
       if (after !== before) await writeFile(file, after);
     }

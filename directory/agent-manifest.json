@@ -20,8 +20,9 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "http://127.0.0.1:8082/api/ai",
     "mock": false,
+    "publisher_funded": true,
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
@@ -40,7 +41,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#1b1d1c"
+    "primary": "#123f6b"
   },
   "linking": {
     "protocol": "dantokotha-link/v1",

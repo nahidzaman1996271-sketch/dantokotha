@@ -13,7 +13,10 @@ try {
     chat: () => document.querySelector("#ns-msgs"),
   }).install(engine);
   const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
-  status.textContent = needsKey ? "To start, add your AI provider key in the settings below the chat." : "Connected to this page.";
+  status.textContent = needsKey ? "To start, add your AI provider key in the settings below the chat." : "Ready. Ask in Bangla or English.";
+  // The runtime names the model in the network file here. The relay always uses Gemini.
+  const inUse = document.querySelector("#ns-in-use");
+  if (inUse && engine.publisherFundedLLM) inUse.textContent = "In use: Google Gemini, paid for by Dantokotha Dental's site. No key needed.";
   const first = document.querySelector("#ns-msgs .ns-msg.bot");
   if (first && !needsKey) first.textContent = "Tell me the area, the day and what you need. I'll look through the list.";
 } catch (error) {
