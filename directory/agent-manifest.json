@@ -74,8 +74,7 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_directory_state",
-      "search_clinics",
-      "filter_list_on_page"
+      "search_clinics"
     ]
   }
 }

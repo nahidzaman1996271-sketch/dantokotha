@@ -15,8 +15,8 @@ Three things these runs did not show:
   Finding a time, booking, saying no, cancelling and asking the directory all worked. Before that, the model
   once said "booked" when nothing was, once said "not booked" when it was, once miscopied a phone number and
   once wrote the wrong year. The page now prints its own record under such replies, uses the number the visitor
-  typed, corrects the year when only one fits, and gives the agents the outcome in plain words. The directory calling the clinic, and
-  a full conversation in English, have not been tried with a real model.
+  typed, corrects the year when only one fits, and gives the agents the outcome in plain words. English and Bangla both work.
+  The directory calling the clinic has not been tried with a real model.
 - **The checker saw no booking question.** It called the booking action with made-up values, and the
   clinic refused them before asking. The browser run below covers this.
 - **The sites were local.** Run it again on the public addresses.

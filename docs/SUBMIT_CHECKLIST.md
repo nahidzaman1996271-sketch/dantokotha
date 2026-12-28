@@ -8,7 +8,7 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [ ] Choose who submits for the team, and add the other three to the Devpost project.
 - [ ] Everyone does a real part of the work, and the write-up says what it was.
 - [x] Get a key from an AI provider. Paste it only into the site's settings panel.
-- [ ] Try a full chat in English with the real model. Bangla is done.
+- [ ] Add your key on the directory site and ask it for a free time at Dantokotha Dental. Everything else is tried in both languages.
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
 - [ ] Create the hosting account, if you don't have one.
 - [ ] Say yes to making the GitHub repository public and putting the two sites online.

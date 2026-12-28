@@ -1,7 +1,6 @@
 import { AREAS, SERVICES, WEEK } from "./directory-data.js";
 import { Directory } from "./directory.js";
 
-const FIELDS = ["area", "service", "open_on", "step_free"];
 
 /** Draws the list and keeps it in step with the four filters. */
 export class DirectoryPage {
@@ -21,15 +20,6 @@ export class DirectoryPage {
   filters() {
     const { area, service, open_on, step_free } = this.form.elements;
     return { area: area.value || null, service: service.value || null, open_on: open_on.value || null, step_free: step_free.checked };
-  }
-
-  /** Set all four filters. One that is left out is cleared. */
-  filter(filters) {
-    for (const name of FIELDS) {
-      if (name === "step_free") this.form.elements[name].checked = Boolean(filters[name]);
-      else this.form.elements[name].value = filters[name] ?? "";
-    }
-    return this.render();
   }
 
   render() {
