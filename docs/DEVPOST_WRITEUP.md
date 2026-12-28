@@ -54,7 +54,7 @@ Claude Code wrote most of the code, tests and documentation under our direction.
 
 ## What's next
 
-More languages in the consent pack, starting with [Hindi, Urdu or your choice], and trying it with a real clinic.
+More languages in the consent pack, and trying it with a real clinic.
 
 ## Built with
 
@@ -65,7 +65,7 @@ JavaScript, HTML, CSS, HOCON, Node.js, neuro-san agent network format, agentic-w
 - Clinic: https://dantokotha-dental.netlify.app
 - Directory: https://dhaka-dental-directory.netlify.app
 - Code: https://github.com/nahidzaman1996271-sketch/dantokotha
-- Video: [YouTube address]
+- Video: https://youtu.be/FCvosSmDbEw
 
 ## If you used Mozilla Otari
 

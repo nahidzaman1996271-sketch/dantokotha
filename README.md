@@ -10,6 +10,7 @@ Both sites are made-up demos. Doctors, clinics, prices and bookings are sample d
 
 - Clinic: https://dantokotha-dental.netlify.app
 - Directory: https://dhaka-dental-directory.netlify.app
+- Video: https://youtu.be/FCvosSmDbEw
 
 The chat needs no key: the clinic's site pays for a small free allowance. You can add your own key instead.
 Visitors in the EEA, Switzerland and the UK need their own key, because Google's free tier does not cover them.

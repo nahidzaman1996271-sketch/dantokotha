@@ -14,7 +14,7 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [x] The code is public: https://github.com/nahidzaman1996271-sketch/dantokotha
 - [x] The two sites are online: https://dantokotha-dental.netlify.app and https://dhaka-dental-directory.netlify.app
 - [x] One team member records the voice for the video. No AI or cloned voice.
-- [ ] Upload the finished video to YouTube as **public**.
+- [x] The video is public on YouTube: https://youtu.be/FCvosSmDbEw
 
 ## After the sites are online
 
