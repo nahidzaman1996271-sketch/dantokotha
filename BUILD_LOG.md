@@ -18,3 +18,4 @@
 - **2026-12-28, online:** Both sites are on Netlify and pass the official checker on their public addresses.
 - **2026-12-28, design and shared key:** Stronger design with a drawing that explains each problem, a map of areas and opening-hours bars. A server relay adds the site's AI key, so visitors need none. Claude Code wrote both.
 - **2026-12-28, shared key on:** Visitors can chat on both public sites without a key. Both pass the official checker.
+- **2026-12-28, submitted:** Submitted to the Open Agentic Web Challenge on Devpost. Still to add: teammates, what each did, what we learned.

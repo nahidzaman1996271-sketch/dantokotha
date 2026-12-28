@@ -23,7 +23,7 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [ ] Open both sites in a private window and on a phone.
 - [ ] Fill in the brackets in `DEVPOST_WRITEUP.md`.
 - [x] Take the screenshots.
-- [ ] Check every link while signed out, then submit.
+- [x] Submitted on 28 December 2026: https://devpost.com/software/dantokotha. It can be edited until the deadline.
 
 ## Screenshots
 

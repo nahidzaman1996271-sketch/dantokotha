@@ -42,7 +42,7 @@ Claude Code wrote most of the code, tests and documentation under our direction.
 
 - **Public files:** each site publishes `agent-manifest.json`, its agent network as resolved JSON, and `links.json`, all readable from other sites.
 - **Runs in the browser:** the reference runtime loads the network and runs the agents on the page. Agents act through the site actions the manifest declares.
-- **Choice of model:** the manifest names a default AI service that we pay for, and visitors can use their own key instead.
+- **Choice of model:** the manifest names a default AI service that needs no key from the visitor, and visitors can use their own key instead.
 - **Site to site:** each site names the other as its only allowed partner. A partner is contacted only after the visitor agrees, and it gets only the message shown.
 - **Final actions:** booking and cancelling are marked irreversible, so the page asks first.
 
