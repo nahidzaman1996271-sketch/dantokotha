@@ -6,7 +6,12 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 
 Both sites are made-up demos. Doctors, clinics, prices and bookings are sample data.
 
-**Try it:** [clinic](https://dantokotha-dental.netlify.app) and [directory](https://dhaka-dental-directory.netlify.app). The chat needs your own AI key. The rest works without one.
+## Live sites
+
+- Clinic: https://dantokotha-dental.netlify.app
+- Directory: https://dhaka-dental-directory.netlify.app
+
+The chat needs your own AI key. The rest works without one.
 
 ## Run it
 
