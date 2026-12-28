@@ -8,7 +8,7 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [ ] Choose who submits for the team, and add the other three to the Devpost project.
 - [ ] Everyone does a real part of the work, and the write-up says what it was.
 - [x] Get a key from an AI provider. Paste it only into the site's settings panel.
-- [ ] Add your key on the directory site and ask it for a free time at Dantokotha Dental. Everything else is tried in both languages.
+- [x] The directory has asked the clinic for a free time with a real model, on the public sites.
 - [ ] Read the Bangla wording on the clinic page, the card and the dialog.
 - [x] Create the hosting account, if you don't have one.
 - [x] The code is public: https://github.com/nahidzaman1996271-sketch/dantokotha
@@ -22,7 +22,7 @@ Due **11 January 2027, 10:00 PM Dhaka time**. The sites must stay online and fre
 - [x] Run the official checker again on both public addresses after the key is set, and update `CONFORMANCE.md`.
 - [ ] Open both sites in a private window and on a phone.
 - [ ] Fill in the brackets in `DEVPOST_WRITEUP.md`.
-- [ ] Take the screenshots.
+- [x] Take the screenshots.
 - [ ] Check every link while signed out, then submit.
 
 ## Screenshots

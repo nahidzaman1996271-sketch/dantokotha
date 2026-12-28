@@ -20,11 +20,13 @@ Dantokotha is a made-up dental clinic. You can use it as a normal website, or as
 - They find the earliest dentist for your problem, book a time and cancel it. The page shows a dialog with the clinic's own record before anything final happens.
 - When the clinic can't help, for example on a Friday, they ask a second site, a Dhaka clinic directory. You see the whole message first.
 - The directory can ask the clinic for free times in the same way.
+- You don't need an AI key. In the EEA, Switzerland and the UK you add your own, because the free tier we use doesn't cover them.
 - If you don't want to type your phone number in a chat, the agent puts the time on the page and you fill in the form.
 
 ## How we built it
 
-Both sites are plain HTML, CSS and JavaScript with no framework and no server of their own. They use the unchanged browser runtime from
+Both sites are plain HTML, CSS and JavaScript with no framework. The agents run in the browser. The only server code is a small
+relay that adds our AI key, so visitors can chat without one. The sites use the unchanged browser runtime from
 the agentic-web repository. Three agents run the clinic: reception, a scheduler and a treatment guide. Only the scheduler
 can book or cancel. The agents call the same functions as the page's buttons, so they can't invent a time or a doctor.
 
